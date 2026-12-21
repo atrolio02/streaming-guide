@@ -2,7 +2,7 @@
 
 A free, ad-free guide: search any show, movie, genre, team or sport and see which streaming service has it, with a Live view and a Coming soon view.
 
-Site: https://anthonytrolio.github.io/streaming-guide/
+Site: https://atrolio02.github.io/streaming-guide/
 
 ## How it stays up to date (free)
 

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'docs', 'data')
 CACHE = os.path.join(ROOT, 'data-src', 'cache')
-UA = {'User-Agent': 'streaming-guide (github.com/anthonytrolio/streaming-guide)'}
+UA = {'User-Agent': 'streaming-guide (github.com/atrolio02/streaming-guide)'}
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
 IMG_PREFIX = 'https://static.tvmaze.com/uploads/images/medium_portrait/'
 

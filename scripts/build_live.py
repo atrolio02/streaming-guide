@@ -55,7 +55,7 @@ FALLBACK = {'NBA': ['nba'], 'NHL': ['espn'], 'MLB': ['mlbtv'], 'NFL': []}
 def get(url, tries=3):
     for a in range(tries):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'streaming-guide (github.com/anthonytrolio/streaming-guide)'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'streaming-guide (github.com/atrolio02/streaming-guide)'})
             return json.load(urllib.request.urlopen(req, timeout=40))
         except Exception as e:
             print('retry', url, e)
