@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streaming guide</title>
+<meta name="description" content="A free streaming guide: type a show, movie, genre, team or sport and see each match with the streaming services that carry it beside it, then tap a service to open it. A Live button shows what is live right now and coming up on each service. Looks like a dark TV guide with colored service tags, lets you mark which services you have, and can ask Claude to look up anything not listed. Also known as a where-to-watch finder or TV listings search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121118);--band:#18151f;--card:light-dark(#f4f3f7,#1d1b25);--ink:light-dark(#16141c,#f2f0f7);--mute:light-dark(#5d5968,#a7a2b4);--acc:#ff5a4e;--line:light-dark(#e2e0e8,#2c2936)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:0 auto}
+header{background:var(--band);color:#f2f0f7;padding-block:clamp(22px,4vw,44px) 20px}
+h1{font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px}
+header p{margin:0 0 16px;color:#bdb8c9;max-width:62ch}
+.modes{display:flex;gap:8px;margin-bottom:14px}
+.modes button{border:2px solid #3a3646;background:transparent;color:#f2f0f7;border-radius:12px;padding:0 18px;min-height:46px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.modes button[aria-pressed=true]{background:#f2f0f7;color:#16141c;border-color:#f2f0f7}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+@media (prefers-reduced-motion:no-preference){.dot{animation:p 1.6s infinite}@keyframes p{50%{opacity:.35}}}
+form{display:flex;gap:8px}
+#q{flex:1;font:inherit;font-size:18px;padding:14px 16px;border-radius:12px;border:2px solid #3a3646;background:#fff;color:#16141c;min-height:52px}
+#q:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{font:inherit;cursor:pointer}
+.go{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:0 20px;font-weight:600;min-height:52px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{background:#26222f;color:#f2f0f7;border:1px solid #3a3646;border-radius:99px;padding:8px 14px;min-height:40px}
+.chips button:hover{border-color:var(--acc)}
+.tvlink{margin:14px 0 0;font-size:15px}.tvlink a{color:#f2f0f7}
+main{padding-block:20px 40px}
+#sum{color:var(--mute);margin:0 0 6px;font-size:15px}
+h2{font-size:21px;margin:26px 0 10px;font-weight:800}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card);margin-bottom:8px}
+.row b{font-size:17px;font-weight:600;display:block}
+.row small{color:var(--mute);font-size:14px}
+.row.past{opacity:.55}
+.row.on{box-shadow:inset 4px 0 0 var(--acc)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--acc);color:#fff;margin-right:6px;vertical-align:1px}
+.svcs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.svc{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;min-height:40px;white-space:nowrap}
+.svc:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.svc.have::after{content:"✓";font-size:13px}
+.also{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.also a{color:inherit}
+.more{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ask{border:2px solid var(--acc);background:transparent;color:var(--ink);border-radius:12px;padding:0 16px;min-height:46px;font-weight:600}
+.ask[disabled]{opacity:.6;cursor:wait}
+#aiNote{color:var(--mute);font-size:14px}
+.src{font-size:14px;color:var(--mute)}.src a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px}
+.card header{all:unset;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.card h3{margin:0;font-size:18px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.card li small{display:block;color:var(--mute);font-size:13px}
+.card li.on{font-weight:600}
+.rrow{grid-column:1/-1}.rem summary{cursor:pointer;display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:600;color:var(--acc);list-style:none}.rem summary::-webkit-details-marker{display:none}.rem summary::before{content:'+ '}.rem[open] summary::before{content:'– '}.rmenu{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0}.rmenu a,.rmenu button{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;min-height:40px;cursor:pointer}
+.card li:not(.none){display:flex;justify-content:space-between;align-items:center;gap:10px}
+.watch{flex:none;font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;border:2px solid var(--line);color:var(--ink);min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}.watch.on{border-color:transparent;color:#fff}.watch:focus-visible{outline:3px solid var(--acc)}
+.card .none{color:var(--mute);font-size:15px;border:0}
+.open{font-size:14px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:8px;color:#fff;white-space:nowrap}
+.sec{border-top:1px solid var(--line);margin-top:30px;padding-top:6px}
+.sec>p{color:var(--mute);margin:0 0 10px;font-size:15px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.toggles button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px}
+.toggles button[aria-pressed=true]{border-color:currentColor;background:var(--card);font-weight:600}
+.tvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.tvg div{background:var(--card);border-radius:14px;padding:14px 16px}
+.tvg h3{margin:0 0 4px;font-size:17px}.tvg p{margin:0;color:var(--mute);font-size:15px}
+.buy{grid-column:1/-1;font-size:14px;color:var(--mute)}.buy a{color:inherit;margin-right:10px;white-space:nowrap}.likely{grid-column:1/-1;font-size:14px}.nx{display:block;color:var(--acc);font-weight:600;font-size:14px}
+#load{color:var(--mute);font-size:14px}
+.ti{display:flex;gap:12px;align-items:flex-start}.th.lg{width:48px;height:71px;flex-direction:column;gap:3px;background:#2a2633}.th.lg img{width:34px;height:31px;object-fit:contain}.cd{display:block;color:var(--acc);font-weight:600;font-size:14px}
+.th{flex:none;width:48px;height:71px;border-radius:6px;background-size:1000% 1000%;background-color:#2a2633;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;text-align:center;line-height:1.1;padding:2px}
+.empty{padding:18px;background:var(--card);border-radius:14px}
+footer{color:var(--mute);font-size:13px;padding-bottom:30px}
+[hidden]{display:none!important}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.svcs{justify-content:flex-start}.go{padding:0 14px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>What's on, and where</h1>
+<p>Search over 12,000 shows and movies, any genre, team, sport or fight, and see where to stream, buy or rent it. Tap Live for what's on right now, or Coming soon for new seasons, movies, fights and big events.</p>
+<div class="modes"><button type="button" id="mSearch" aria-pressed="true">Search</button><button type="button" id="mLive" aria-pressed="false"><span class="dot"></span>Live now</button><button type="button" id="mSoon" aria-pressed="false">Coming soon</button></div>
+<form id="f" role="search"><input id="q" type="search" placeholder="Try NFL football, comedy, hockey, The Office…" aria-label="Search shows, movies, genres and sports" autocomplete="off"><button class="go" type="submit">Find</button></form>
+<div class="chips" id="chips"></div>
+<p class="tvlink"><a href="#tv">How to put this on your TV</a></p>
+</div></header>
+<main class="band"><div class="in">
+<section id="vSearch">
+<p id="load">Loading the full catalog…</p>
+<p id="sum"></p>
+<div id="list"></div>
+<div class="more" id="more" hidden><button type="button" class="ask" id="ask">Search every service with Claude</button><span id="aiNote">Looks it up on the web for anything not in the guide.</span></div>
+<div id="ai"></div>
+</section>
+<section id="vLive" hidden>
+<p id="lsum" style="color:var(--mute);margin:0 0 6px;font-size:15px"></p>
+<div id="nowList"></div>
+<h2>By service</h2>
+<div class="grid" id="lgrid"></div>
+<div class="more" id="lmore" hidden><button type="button" class="ask" id="askLive">Ask Claude what else is live right now</button></div>
+<div id="lai"></div>
+</section>
+<section id="vSoon" hidden>
+<p style="color:var(--mute);margin:0 0 6px;font-size:15px">New seasons, new shows, movies, fights and big events, soonest first. Type in the search box to filter.</p>
+<div id="soonList"></div>
+</section>
+<section class="sec">
+<h2>My services</h2>
+<p>Tap the ones you pay for. Anything you can already watch gets a check mark and moves to the top. Saved on this device only.</p>
+<div class="toggles" id="tog"></div>
+</section>
+<section class="sec" id="tv">
+<h2>Put this guide on your TV</h2>
+<p>The page resizes for a TV screen. Use it to see what's on and where, then open that service's app on the TV to watch, since the links here open the service's website.</p>
+<div class="tvg">
+<div><h3>Easiest: send it from your phone</h3><p>iPhone with an Apple TV or AirPlay TV (most Samsung, LG, Vizio, Roku): open the guide, swipe down for Control Center, tap Screen Mirroring and pick your TV. Android with a Chromecast or Google TV: open the guide in Chrome, tap the three dots, then Cast, and pick your TV.</p></div>
+<div><h3>Open it in the TV's own browser</h3><p>Samsung (Internet app), LG (Web Browser app) and Fire TV (Silk Browser) can open the page directly. Type the guide's link once, then save it as a bookmark so it's one click next time. Roku and Apple TV have no web browser, so use the phone option.</p></div>
+<div><h3>From a laptop</h3><p>In Chrome, click the three dots, then Cast, and pick a Chromecast or Google TV. On a Mac, use the Screen Mirroring button for an AirPlay TV. Or plug the laptop into the TV with an HDMI cable.</p></div>
+</div>
+<p style="color:var(--mute);font-size:15px;margin-top:12px">The guide's address is anthonytrolio.github.io/streaming-guide. It opens on any phone, computer or TV browser without signing in, and anyone you send it to can use it.</p>
+</section>
+</div></main>
+<footer class="band"><div class="in">
+Free and ad-free. Live games, scores and channels come from ESPN's public scoreboards and refresh about every 15 minutes. Shows come from <a href="https://www.tvmaze.com" style="color:inherit">TVmaze</a> (posters and schedules, CC BY-SA), and season counts and movies from Wikidata. The catalog rebuilds every night. A "streams on" label means the service makes the show or is its usual next-day home. "Likely on" is a best guess, so check the app, since titles move between services. Fights, awards and premieres are hand-checked. Not affiliated with any streaming service.
+</div></footer>
+<script>
+(async()=>{
+const getJ=(u,d)=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():d).catch(()=>d);
+let [X,LV]=await Promise.all([getJ('data/extras.json',{curated:'',premieres:''}),getJ('data/live.json?t='+Date.now(),{updated:'',events:[]})]);
+const CATALOG=X.curated||'',PREMIERES=X.premieres||'';
+const S={
+netflix:['Netflix','#e50914','https://www.netflix.com','https://www.netflix.com/search?q='],
+prime:['Prime Video','#1a98ff','https://www.amazon.com/primevideo','https://www.amazon.com/s?i=instant-video&k='],
+peacock:['Peacock','#000000','https://www.peacocktv.com'],
+paramount:['Paramount+','#0064ff','https://www.paramountplus.com'],
+hulu:['Hulu','#1ce783','https://www.hulu.com','https://www.hulu.com/search?q='],
+hbo:['HBO Max','#002be7','https://www.hbomax.com'],
+disney:['Disney+','#113ccf','https://www.disneyplus.com','https://www.disneyplus.com/search?q='],
+apple:['Apple TV','#3a3a3c','https://tv.apple.com','https://tv.apple.com/search?term='],
+espn:['ESPN','#cc0000','https://www.espn.com/watch/','https://www.espn.com/search/_/q/'],
+fox:['FOX One','#003f87','https://www.foxone.com'],
+nflplus:['NFL+','#013369','https://www.nfl.com/plus/'],
+nba:['NBA League Pass','#1d428a','https://www.nba.com/watch/league-pass-stream'],
+mlbtv:['MLB.TV','#041e42','https://www.mlb.com/tv'],
+youtube:['YouTube (free)','#ff0000','https://www.youtube.com','https://www.youtube.com/results?search_query='],
+yttv:['YouTube TV','#ff0000','https://tv.youtube.com'],
+hululive:['Hulu + Live TV','#1ce783','https://www.hulu.com/live-tv'],
+fubo:['Fubo','#d1332e','https://www.fubo.tv'],
+sling:['Sling','#0f7cd9','https://www.sling.com'],
+philo:['Philo','#5a2ae0','https://www.philo.com'],
+dazn:['DAZN','#1b1b1b','https://www.dazn.com'],
+usa:['USA Network','#2a2a2a','https://www.usanetwork.com'],
+tennischannel:['Tennis Channel','#2a6e3f','https://www.tennischannel.com'],
+cw:['The CW app (free)','#2f7d32','https://www.cwtv.com'],
+nbc:['NBC app (free)','#4b4b4b','https://www.nbc.com'],
+pbs:['PBS app (free)','#2638c4','https://www.pbs.org/video/'],
+amcplus:['AMC+','#1b1b1b','https://www.amcplus.com'],
+starz:['STARZ','#0a0a0a','https://www.starz.com'],
+mgmplus:['MGM+','#7a5c12','https://www.mgmplus.com'],
+hallmark:['Hallmark+','#5b2a86','https://www.hallmarkplus.com'],
+crunchyroll:['Crunchyroll','#f47521','https://www.crunchyroll.com','https://www.crunchyroll.com/search?q='],
+acorn:['Acorn TV','#1f4d3a','https://acorn.tv'],
+britbox:['BritBox','#1c2d5a','https://www.britbox.com'],
+tubi:['Tubi (free)','#5b1fe0','https://tubitv.com','https://tubitv.com/search/'],
+roku:['Roku Channel (free)','#6c3c97','https://therokuchannel.roku.com'],
+pluto:['Pluto TV (free)','#2a2a2a','https://pluto.tv']
+};
+const DARKTEXT=new Set(['hulu','hululive']);
+const LIVE=['yttv','hululive','fubo','sling'];
+const NET={espn:['ESPN',['espn'],LIVE],abc:['ABC and ESPN',['espn'],LIVE],espnplus:['ESPN app',['espn'],[]],espnhulu:['ESPN app, Hulu, Disney+',['espn','hulu','disney'],[]],nhln:['NHL Network',['fubo','sling','yttv'],[]],peacock:['Peacock',['peacock'],[]],nbc:['NBC',['peacock'],LIVE],nbatv:['NBA TV',['nba'],['yttv','sling']],netflix:['Netflix',['netflix'],[]],prime:['Prime Video',['prime'],[]],tnt:['TNT',['hbo'],LIVE],cw:['The CW',['cw'],LIVE],fox:['FOX',['fox'],LIVE],cbs:['CBS',['paramount'],LIVE],nfln:['NFL Network',['nflplus'],['yttv','fubo','sling']],epl:['Peacock, some on USA or NBC',['peacock'],['usa','yttv','fubo','sling']],paramount:['Paramount+',['paramount'],[]],superbowl:['ABC and ESPN',['espn','disney'],LIVE],eusa:['E! and USA',['peacock'],LIVE],abcshow:['ABC',['hulu'],LIVE]};
+const items=[];
+CATALOG.trim().split('\n').filter(Boolean).forEach(l=>{const[t,svc,kind,g]=l.split('|');items.push({kind,t,svc:svc.split(','),also:[],g,cur:1,s:kind==='sport'?'Sport':kind==='movie'?'Movie':'Series'})});
+let GEN=new Set();
+const mkGen=()=>{const c={};for(const i of items)for(const x of new Set(norm(i.g||'').split(/\s+/)))if(x)c[x]=(c[x]||0)+1;GEN=new Set(Object.keys(c).filter(x=>c[x]>=30))};
+const curated=new Set(items.map(i=>i.t.toLowerCase().replace(/[^a-z0-9]/g,'')));
+const soon=[];
+PREMIERES.trim().split('\n').filter(Boolean).forEach(l=>{const[d,t,se,sv]=l.split('|');soon.push({kind:'prem',t,when:new Date(d+'T12:00:00-05:00'),se,svc:sv.split(','),also:[]})});
+const SPORTW={'NFL':'football pro','College football':'football college ncaa bowl','NBA':'basketball pro','WNBA':'basketball women pro','College basketball':'basketball college ncaa men','Women\'s college basketball':'basketball college ncaa women','NHL':'hockey pro','MLB':'baseball pro','Premier League':'soccer football epl english','MLS':'soccer','Champions League':'soccer football ucl','UFC':'mma fight fights','Boxing':'fight fights','WWE Raw':'wrestling','Awards':'awards show'};
+const liveItems=L=>(L.events||[]).map(e=>({kind:'live',id:e.id,lg:e.lg,t:e.t,when:new Date(e.start),dur:+e.dur||3,net:e.net||'',svc:(e.svc||[]).filter(v=>S[v]),also:(e.also||[]).filter(v=>S[v]),state:e.state||'',detail:e.detail||'',score:e.score||'',logos:e.logos||[],img:e.img||'',g:`${e.lg} ${SPORTW[e.lg]||''} live game`}));
+items.push(...liveItems(LV));
+const norm=s=>s.toLowerCase().replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9+ ]/g,' ');
+const prep=i=>i.n=' '+norm(`${i.t} ${i.g} ${i.kind} ${i.lg||''} ${i.net||''} `+i.svc.map(v=>S[v][0]).join(' ')+(i.yr?' '+i.yr:''))+' ';
+items.forEach(prep);soon.forEach(prep);mkGen();
+const STOP=new Set(['the','a','an','and','of','on','in','to','what','where','watch','is','show','shows','stream','streaming','tonight','tv','series','with','for']);
+const ALIAS={funny:'comedy',comedies:'comedy',sitcoms:'sitcom',movies:'movie',films:'movie',film:'movie',cartoon:'animated',cartoons:'animated',kid:'kids',children:'kids',scary:'horror',dramas:'drama',reality:'reality',scifi:'sci',science:'sci',documentaries:'documentary',docs:'documentary',games:'game',sports:'sport',hoops:'basketball',footy:'soccer',westerns:'western',romantic:'romance',crimes:'crime',fights:'fight',fighting:'fight',ppv:'fight',mma:'ufc',premieres:'season',seasons:'season',upcoming:'season'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const store=(k,v)=>{try{v===undefined?0:localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let mine=new Set();try{mine=new Set(JSON.parse(load('sg-mine')||'[]'))}catch(e){}
+const fmt=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const fmtD=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const fmtT=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'});
+const dayKey=d=>new Intl.DateTimeFormat('en-US',{year:'numeric',month:'numeric',day:'numeric'}).format(d);
+const st=i=>{if(i.state==='post')return'past';if(i.state==='in')return'on';const now=Date.now(),a=i.when.getTime(),b=a+i.dur*3600e3;return now>=b?'past':now>=a?'on':'next'};
+const left=ms=>{const m=Math.round(ms/6e4);if(m<1)return'Starting now';const d=m/1440|0,h=(m%1440)/60|0,mm=m%60;return'Starts in '+(d?d+'d '+h+'h':h?h+'h '+mm+'m':mm+' min')};
+const cd=i=>st(i)==='next'?`<span class="cd" data-t="${i.when.getTime()}">${left(i.when-Date.now())}</span>`:'';
+const stat=i=>{const s=st(i);if(s==='on')return[i.state==='in'?i.detail:'',i.score].filter(Boolean).join(' · ');if(s==='past')return[i.detail||'Final',i.score].filter(Boolean).join(' · ');return''};
+setInterval(()=>{for(const el of document.querySelectorAll('.cd'))el.textContent=left(+el.dataset.t-Date.now())},30000);
+const color=v=>`background:${S[v][1]};color:${DARKTEXT.has(v)?'#0b1f14':'#fff'}`;
+const link=(v,t)=>t&&S[v][3]?S[v][3]+encodeURIComponent(t):S[v][2];
+const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,'');
+const evOf=i=>{const now=Date.now();
+ if(i.kind==='live'&&i.when>now)return{t:`${i.t} (${i.lg})`,a:i.when,b:new Date(i.when.getTime()+i.dur*3600e3),all:0,w:i.svc.map(v=>S[v][0]).join(', ')};
+ if(i.kind==='prem'&&i.when>now)return{t:`${i.t}${i.se?' season '+i.se:''} premieres`,a:i.when,all:1,w:i.svc.map(v=>S[v][0]).join(', ')};
+ if(i.nx){const[d,se,pf]=i.nx.split('|');const a=new Date(d+'T12:00:00-05:00');if(a>now)return{t:i.kind==='movie'?`${i.t} releases`:`${i.t}${se?' season '+se:''} ${pf?'premieres':'new episode'}`,a,all:1,w:(i.svc.length?i.svc:i.lk||[]).map(v=>S[v][0]).join(', ')}}
+ return null};
+const REM=new Map();
+const remind=i=>{const e=evOf(i);if(!e)return'';const key=e.t+e.a.getTime();REM.set(key,e);
+ const det=`Watch on ${e.w||'your streaming service'}. Reminder from your streaming guide.`;
+ const d1=new Date(e.a.getTime()+864e5);
+ const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.t)}&dates=${e.all?ymd(e.a)+'/'+ymd(d1):z(e.a)+'/'+z(e.b)}&details=${encodeURIComponent(det)}`;
+ const o=`https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=${encodeURIComponent(e.t)}&startdt=${encodeURIComponent(e.all?e.a.toISOString().slice(0,10):e.a.toISOString())}&enddt=${encodeURIComponent(e.all?d1.toISOString().slice(0,10):e.b.toISOString())}&allday=${e.all?'true':'false'}&body=${encodeURIComponent(det)}`;
+ return`<details class="rem"><summary>Remind me</summary><div class="rmenu"><a href="${g}" target="_blank" rel="noopener">Google Calendar</a><a href="${o}" target="_blank" rel="noopener">Outlook</a><button type="button" class="ics" data-k="${esc(key)}">iPhone or Apple Calendar</button></div></details>`};
+let dlFn=null;
+const icsFor=e=>{const d1=new Date(e.a.getTime()+864e5);const esc2=s=>s.replace(/[\\,;]/g,m=>'\\'+m);
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Streaming guide//EN','BEGIN:VEVENT',`UID:${Date.now()}-${Math.random().toString(36).slice(2)}@streaming-guide`,`DTSTAMP:${z(new Date())}`,
+ e.all?`DTSTART;VALUE=DATE:${ymd(e.a)}`:`DTSTART:${z(e.a)}`,e.all?`DTEND;VALUE=DATE:${ymd(d1)}`:`DTEND:${z(e.b)}`,`SUMMARY:${esc2(e.t)}`,`DESCRIPTION:${esc2('Watch on '+(e.w||'your streaming service'))}`,
+ 'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc2(e.t)}`,e.all?'TRIGGER:PT9H':'TRIGGER:-PT30M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')};
+document.addEventListener('click',async ev=>{const b=ev.target.closest('.ics');if(!b)return;const e=REM.get(b.dataset.k);if(!e)return;
+ const fn=e.t.replace(/[^a-z0-9]+/gi,'-').slice(0,60)+'.ics';
+ if(!dlFn){const u=URL.createObjectURL(new Blob([icsFor(e)],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);b.textContent='Saved, open the file to add it';return}
+ try{await dlFn.save({filename:e.t.replace(/[^a-z0-9]+/gi,'-').slice(0,60)+'.ics',data:icsFor(e)});b.textContent='Saved, open the file to add it'}catch(x){b.textContent='Not saved'}});
+const LIVEURL={espn:'https://www.espn.com/watch/',paramount:'https://www.paramountplus.com/live-tv/',nflplus:'https://www.nfl.com/plus/',nba:'https://www.nba.com/watch/league-pass-stream'};
+const gameQ=i=>{const m=i.t.split(/ at | vs /);if(m.length===2&&i.lg!=='College football')return m.map(s=>s.trim().split(/\s+/).pop()).join(' ');return(i.t.split(':')[0]||i.t).trim()};
+const liveLink=(v,i)=>LIVEURL[v]||(S[v][3]?S[v][3]+encodeURIComponent(gameQ(i)):S[v][2]);
+const liveChip=(v,i)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${liveLink(v,i)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
+const chip=(v,t)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${link(v,t)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
+const row=i=>{
+ let sub=i.s,cls='',tag='';
+ if(i.kind==='live'){const s=st(i);sub=[i.lg,fmt.format(i.when),i.net,stat(i)].filter(Boolean).join(' · ');cls=s==='past'?' past':s==='on'?' on':'';if(s==='on')tag='<span class="tag">Live</span>'}
+ else if(i.kind==='prem'){sub=`${i.se?'Season '+i.se:'New'} · ${fmtD.format(i.when)}`}
+ else if(i.cur)sub=`${i.s} · ${i.g.split(' ').slice(0,3).join(', ')}`;
+ else{const yrs=i.kind==='show'?(i.yr+(i.end?'–'+i.end:i.stt==='r'?'–now':'')):i.yr;sub=[i.kind==='show'?'Series':'Movie',yrs,i.ns?i.ns+' season'+(i.ns>1?'s':''):'',i.net,i.g.split(' ').slice(0,3).join(', ')].filter(Boolean).join(' · ')}
+ let nx='';if(i.nx){const[d,se,pf]=i.nx.split('|');const dt=new Date(d+'T12:00:00-05:00');nx=`<span class="nx">${i.kind==='movie'?'Releases':pf&&se?'Season '+se+' premieres':se?'Season '+se+' episodes':'New episodes'} ${dt.getTime()>Date.now()-864e5?(pf||i.kind==='movie'?'':'from ')+fmtD.format(dt):''}</span>`}
+ const lk=i.lk&&i.lk.length?`<div class="likely">Likely on ${i.lk.map(v=>`<a href="${S[v][2]}" target="_blank" rel="noopener" style="color:inherit">${esc(S[v][0])}</a>`).join(', ')} <span style="color:var(--mute)">(check, it can move)</span></div>`:'';
+ const buy=(i.kind==='show'||i.kind==='movie')?`<div class="buy">Buy or rent: ${BUY.map(([n,u])=>`<a href="${u}${encodeURIComponent(i.t)}" target="_blank" rel="noopener">${n}</a>`).join(' ')} <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(i.t)}" target="_blank" rel="noopener">All options</a></div>`:'';
+ const also=i.also.length?`<div class="also">Also on ${i.also.map(v=>`<a href="${S[v][2]}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`).join(', ')}</div>`:'';
+ return`<div class="row${cls}"><div class="ti">${thumb(i)}<div><b>${tag}${esc(i.t)}</b><small>${esc(sub)}</small>${i.kind==='live'?cd(i):''}${nx}</div></div><div class="svcs">${i.svc.map(v=>i.kind==='live'?liveChip(v,i):chip(v,i.kind==='sport'?'':i.t)).join('')}</div>${also}${lk}${buy}${remind(i)?`<div class="rrow">${remind(i)}</div>`:''}</div>`};
+const EVSPORT={"NFL": 15768, "College football": 10179, "NBA": 7671, "College basketball": 9367, "NHL": 79777, "Premier League": 7888, "UFC": 1596, "WWE Raw": 802, "Boxing": 6866};
+const POSTER='https://static.tvmaze.com/uploads/images/medium_portrait/';
+const thumb=i=>{if(i.kind==='live'&&i.logos&&i.logos.length===2)return`<span class="th lg"><img src="${esc(i.logos[0])}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><img src="${esc(i.logos[1])}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span>`;
+ const art=i.kind==='live'?(i.img||(EVSPORT[i.lg]?`img/e${EVSPORT[i.lg]}.jpg`:'')):i.kind==='sport'&&EVSPORT[i.t]?`img/e${EVSPORT[i.t]}.jpg`:'';
+ if(art)return`<span class="th" style="background-image:url(${esc(art)});background-size:cover;background-position:center"></span>`;
+ if(i.pp)return`<span class="th" style="background-image:url(${esc(POSTER+i.pp)});background-size:cover;background-position:center"></span>`;
+ const base=i.lg||i.t;let hsh=0;for(const c of base)hsh=(hsh*31+c.charCodeAt(0))%360;const ini=(i.lg&&i.lg.length<=4?i.lg:base.replace(/^(the|a) /i,'').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('')).toUpperCase();
+ return`<span class="th ph" style="background:hsl(${hsh},42%,34%)">${esc(ini)}</span>`};
+const BUY=[['Apple TV','https://tv.apple.com/search?term='],['Prime Video','https://www.amazon.com/s?i=instant-video&k='],['Fandango at Home','https://athome.fandango.com/content/browse/search?searchString='],['YouTube','https://www.youtube.com/results?search_query=']];
+const has=i=>i.svc.concat(i.also).some(v=>mine.has(v));
+const words=q=>norm(q).split(/\s+/).filter(x=>x&&!STOP.has(x)).map(x=>ALIAS[x]||x);
+const find=q=>{
+ let w=words(q);if(!w.length)return null;
+ const onlyMovies=w.includes('movie')&&w.length>1;if(onlyMovies)w=w.filter(x=>x!=='movie');
+ const m=(i,x)=>i.n.includes(' '+x)||(x.length>3&&i.n.includes(x));
+ const pool=onlyMovies?items.filter(i=>i.kind==='movie'):items.concat(soon);
+ let r=pool.filter(i=>w.every(x=>m(i,x)));
+ if(!r.length&&w.length>1)r=pool.filter(i=>w.filter(x=>x.length>2&&m(i,x)).length>=Math.ceil(w.length/2));
+ const gq=w.every(x=>GEN.has(x)),qt=' '+w.join(' ')+' ',score=i=>{const tn=' '+norm(i.t).split(/\s+/).filter(x=>x&&!STOP.has(x)).join(' ')+' ';return tn===qt?0:gq?3:tn.startsWith(qt)?1:tn.includes(qt)?2:3};
+ return r.map((i,k)=>[score(i),k,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])};
+const sec=(h,r,cap)=>{if(!r.length)return'';const more=cap&&r.length>cap?`<p class="src">Showing ${cap} of ${r.length}. Type more to narrow it down.</p>`:'';return`<h2>${h}</h2>`+r.slice(0,cap||r.length).map(row).join('')+more};
+const order=r=>mine.size?[...r].sort((a,b)=>has(b)-has(a)):r;
+const render=()=>{
+ const q=$('q').value.trim(),list=$('list'),sum=$('sum');let r=find(q);
+ $('more').hidden=!(q&&sampleFn);$('ai').innerHTML='';
+ if(r===null){sum.textContent='Pick a starting point above, or type anything.';list.innerHTML=sec('Live sports today and coming up',items.filter(i=>i.kind==='live'&&st(i)!=='past').slice(0,8));return}
+ if(!r.length){list.innerHTML=`<div class="empty">Nothing in the guide matches “${esc(q)}” yet.${sampleFn?' Tap the button below and Claude will look it up across every service.':''}</div>`;sum.textContent='';return}
+ sum.textContent=`${r.length} match${r.length>1?'es':''} for “${q}”`;
+ const live=r.filter(i=>i.kind==='live'&&st(i)!=='past').sort((a,b)=>a.when-b.when),ended=r.filter(i=>i.kind==='live'&&st(i)==='past');
+ list.innerHTML=sec('Live and upcoming games',order(live),12)+sec('Sports and leagues',order(r.filter(i=>i.kind==='sport')))+sec('Coming soon',order(r.filter(i=>i.kind==='prem'&&i.when>Date.now()-864e5)))+sec('Shows',order(r.filter(i=>i.kind==='show')),40)+sec('Movies',order(r.filter(i=>i.kind==='movie')),40)+sec('Already played',ended.slice(-4))};
+/* Coming soon view */
+const BIG=new Set(['UFC','Boxing','Awards']);
+const renderSoon=()=>{
+ const now=Date.now(),lim=now+120*864e5,q=$('q').value.trim(),w=words(q);
+ const m=(i,x)=>i.n.includes(' '+x)||(x.length>3&&i.n.includes(x));
+ const ev=items.filter(i=>i.kind==='live'&&i.when>now&&(BIG.has(i.lg)||/super bowl|playoff/i.test(i.t))).map(i=>[i.when.getTime(),i]);
+ const pr=soon.filter(i=>i.when>now-864e5).map(i=>[i.when.getTime(),i]);
+ const prt=new Set(soon.map(i=>norm(i.t)));
+ const cat=items.filter(i=>i.nx&&i.nx.endsWith('|p')&&!prt.has(norm(i.t))).map(i=>[new Date(i.nx.split('|')[0]+'T12:00:00-05:00').getTime(),i]).filter(([t])=>t>now-864e5&&t<lim);
+ let all=ev.concat(pr,cat).sort((a,b)=>a[0]-b[0]);
+ if(w.length)all=all.filter(([,i])=>w.every(x=>m(i,x)));
+ let html='',last='';
+ for(const[t,i] of all.slice(0,200)){const mo=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(new Date(t));if(mo!==last){html+=`<h2>${mo}</h2>`;last=mo}html+=row(i)}
+ $('soonList').innerHTML=html||'<div class="empty">Nothing coming up matches that search.</div>'};
+/* Live view */
+const LSVC=['netflix','prime','peacock','paramount','espn','fox','hbo','nflplus','nba','cw','hulu','disney'];
+const renderLive=()=>{
+ const ev=items.filter(i=>i.kind==='live'&&st(i)!=='past').sort((a,b)=>a.when-b.when);
+ const on=ev.filter(i=>st(i)==='on');
+ $('lsum').textContent=`Scores and times updated ${LV.updated?fmtT.format(new Date(LV.updated)):'recently'}, shown in your time zone. ${on.length?on.length+' live right now.':'Nothing from the guide is live this minute. Here is what starts next.'}`;
+ $('nowList').innerHTML=on.length?'<h2>Live right now</h2>'+order(on).map(row).join(''):'<h2>Starting next</h2>'+ev.slice(0,4).map(row).join('');
+ const today=dayKey(new Date());
+ const keys=[...LSVC].sort((a,b)=>mine.has(b)-mine.has(a));
+ $('lgrid').innerHTML=keys.map(v=>{
+  const e=ev.filter(i=>i.svc.includes(v));const nowE=e.filter(i=>st(i)==='on'),nx=e.filter(i=>st(i)==='next').slice(0,3-Math.min(nowE.length,2));
+  const go=(i,on)=>`<a class="watch${on?' on':''}" style="${on?color(v):''}" href="${liveLink(v,i)}" target="_blank" rel="noopener">${on?'Watch now':'Go to game'}</a>`;
+  const li=nowE.map(i=>`<li class="on"><div><span class="tag">Live</span>${esc(i.t)}<small>${esc(i.lg)} · ${esc(stat(i)||'started '+fmtT.format(i.when))}</small></div>${go(i,1)}</li>`).join('')+nx.map(i=>`<li><div>${esc(i.t)}<small>${esc(i.lg)} · ${dayKey(i.when)===today?'Today '+fmtT.format(i.when):fmt.format(i.when)}</small>${cd(i)}${remind(i)}</div>${go(i,0)}</li>`).join('');
+  return`<div class="card"><header><h3>${esc(S[v][0])}${mine.has(v)?' ✓':''}</h3><a class="open" style="${color(v)}" href="${S[v][2]}" target="_blank" rel="noopener">Open</a></header><ul>${li||'<li class="none">No live sports in the guide for the next two weeks. Shows and movies are always on demand.</li>'}</ul></div>`}).join('')+
+  `<div class="card"><header><h3>Live TV services</h3></header><ul><li>YouTube TV, Hulu + Live TV, Fubo and Sling stream the live channels (ABC, CBS, FOX, NBC, ESPN, TNT and more) all day, so every game above on those channels is live there too.<small>${LIVE.map(v=>`<a href="${S[v][2]}" target="_blank" rel="noopener" style="color:inherit">${esc(S[v][0])}</a>`).join(' · ')}</small></li></ul></div>`;
+ $('lmore').hidden=!sampleFn};
+/* Claude lookups */
+let sampleFn=null,webOK=false;
+const known=name=>{const n=norm(name);return Object.keys(S).find(k=>{const s=norm(S[k][0]).replace(/ app| free/g,'').trim();return n===s||n.startsWith(s)||s.startsWith(n)})};
+const aiChip=s=>{const k=known(s.name||'');const label=esc(s.name||'')+(s.how&&s.how!=='subscription'?` (${esc(s.how)})`:'');
+ if(k)return`<a class="svc${mine.has(k)?' have':''}" style="${color(k)}" href="${S[k][2]}" target="_blank" rel="noopener">${label}</a>`;
+ const u=String(s.url||'');return/^https:\/\//.test(u)?`<a class="svc" style="background:#555" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>`:`<span class="svc" style="background:#555">${label}</span>`};
+const aiRows=d=>(d.results||[]).map(r=>`<div class="row"><div><b>${esc(r.title||'')}</b><small>${esc([r.type,r.when,r.note].filter(Boolean).join(' · '))}</small></div><div class="svcs">${(r.services||[]).map(aiChip).join('')}</div></div>`).join('');
+const aiSrc=d=>{const s=(d.sources||[]).filter(x=>/^https:\/\//.test(String(x.url||''))).slice(0,5);return s.length?`<p class="src">Sources: ${s.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>`).join(' · ')}</p>`:''};
+const SHAPE='Reply only with JSON: {"results":[{"title":string,"type":"show"|"movie"|"sport"|"game"|"event","when":string or "","note":string (under 15 words),"services":[{"name":string,"how":"subscription"|"free"|"live TV"|"rent or buy","url":string}]}],"sources":[{"title":string,"url":string}]}. Use US services only. List at most 8 results. Use plain service names like Netflix, Hulu, Peacock, Prime Video, Paramount+, HBO Max, Disney+, Apple TV, ESPN, FOX One, YouTube TV, Tubi, Pluto TV. If unsure, say so in note.';
+const runAI=async(btn,out,prompt,head)=>{
+ btn.disabled=true;const old=btn.textContent;btn.textContent='Looking it up…';out.innerHTML='';
+ try{const d=await sampleFn.json(prompt+'\n\n'+SHAPE,webOK?{webSearch:true}:{});
+  out.innerHTML=(d&&d.results&&d.results.length)?`<h2>${head}</h2>`+aiRows(d)+aiSrc(d)+`<p class="src">${webOK?'Found with a web search just now.':'From Claude\'s own knowledge, which may be out of date.'} Double-check in the service's app.</p>`:'<div class="empty">Claude could not find a match. Try another spelling.</div>'}
+ catch(e){out.innerHTML=`<div class="empty">${e&&e.code==='rate_limited'?'Too many look-ups for now. Try again in a minute.':'The look-up did not work this time.'}</div>`}
+ btn.disabled=false;btn.textContent=old};
+$('ask').addEventListener('click',()=>{const q=$('q').value.trim();if(q)runAI($('ask'),$('ai'),`Today is ${new Date().toDateString()}. A person in the US typed "${q}" into a streaming guide. Find the shows, movies, sports or upcoming games that match, and for each one which streaming services carry it right now. For games, give the date and time in Eastern time in "when".`,'From Claude')});
+$('askLive').addEventListener('click',()=>runAI($('askLive'),$('lai'),`It is ${new Date().toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern time in the US. List live events streaming right now or starting within 3 hours on US streaming services (sports, live shows, specials, news events), with the service for each. Put the start time in "when".`,'More live now, from Claude'));
+/* modes */
+let mode='search';
+const setMode=m=>{mode=m;$('vLive').hidden=m!=='live';$('vSearch').hidden=m!=='search';$('vSoon').hidden=m!=='soon';for(const[b,k] of[['mLive','live'],['mSearch','search'],['mSoon','soon']])$(b).setAttribute('aria-pressed',m===k);refresh()};
+const refresh=()=>mode==='live'?renderLive():mode==='soon'?renderSoon():render();
+$('mLive').addEventListener('click',()=>{location.hash='live'});
+$('mSearch').addEventListener('click',()=>{location.hash='search'});
+$('mSoon').addEventListener('click',()=>{location.hash='soon'});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='live'||h==='search'||h==='soon')setMode(h)});
+const ex=['NFL football','Live sports today','UFC fights','Comedy','Horror movies','Kids','Two and a Half Men',"America's Got Talent",'Star Wars'];
+$('chips').innerHTML=ex.map(e=>`<button type="button">${esc(e)}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.textContent==='Live sports today'){location.hash='live';return}$('q').value=b.textContent;store('sg-q',b.textContent);if(mode!=='search')location.hash='search';else render()});
+const drawTog=()=>{$('tog').innerHTML=Object.keys(S).filter(v=>!['nbc','cw','youtube'].includes(v)).map(v=>`<button type="button" data-v="${v}" aria-pressed="${mine.has(v)}">${esc(S[v][0])}</button>`).join('')};
+$('tog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;mine.has(v)?mine.delete(v):mine.add(v);store('sg-mine',JSON.stringify([...mine]));drawTog();refresh()});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(mode==='live')location.hash='search';else refresh();$('q').blur()});
+$('q').addEventListener('input',()=>{store('sg-q',$('q').value);if(mode==='live')location.hash='search';else refresh()});
+{const s=load('sg-q');$('q').value=s===null?'NFL football':s}
+drawTog();setMode(['#live','#soon'].includes(location.hash)?location.hash.slice(1):'search');
+setInterval(()=>{mode==='live'&&renderLive()},60000);
+setInterval(async()=>{const L=await getJ('data/live.json?t='+Date.now(),null);if(!L||!L.events||L.updated===LV.updated)return;LV=L;for(let k=items.length-1;k>=0;k--)if(items[k].kind==='live')items.splice(k,1);const n=liveItems(L);n.forEach(prep);items.push(...n);if(!document.querySelector('details[open]'))refresh()},300000);
+(async()=>{try{const d=await window.claude?.use?.('downloads');if(d){dlFn=d;refresh()}}catch(e){}})();
+(async()=>{try{const s=await window.claude?.use?.('sample');if(!s)return;sampleFn=s;try{webOK=!!(await s.limits()).webSearch}catch(e){}refresh()}catch(e){}})();
+(async()=>{const L=$('load');try{const res=await fetch('data/titles.json');if(!res.ok)throw 0;const rd=res.body.getReader();const parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;L.textContent=`Loading the full catalog… ${(got/1e6).toFixed(1)} MB`}
+ const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());const D=JSON.parse(txt);let n=0;
+ for(const[t,k,yr,end,ns,g,net,sv,lk,nx,stt,pp] of D){{const ck=String(t).toLowerCase().replace(/[^a-z0-9]/g,'');if(curated.has(ck)){if(!k&&pp){const c=items.find(x=>x.cur&&x.kind==='show'&&x.t.toLowerCase().replace(/[^a-z0-9]/g,'')===ck);if(c&&!c.pp)c.pp=String(pp)}continue}}const i={pp:k?'':String(pp||''),kind:k?'movie':'show',t:String(t),yr:String(yr||''),end:String(end||''),ns:+ns||0,g:String(g||''),net:String(net||''),svc:String(sv||'').split(',').filter(v=>S[v]),lk:String(lk||'').split(',').filter(v=>S[v]),also:[],nx:String(nx||''),stt:String(stt||'')};prep(i);items.push(i);n++}
+ {const pm=new Map(items.filter(i=>i.pp).map(i=>[norm(i.t),i.pp]));for(const s of soon){const k=norm(s.t.replace(/\s*\(.*\)$/,''));if(pm.has(k))s.pp=pm.get(k)}}
+ mkGen();L.textContent=`${(n+items.filter(i=>i.cur).length).toLocaleString()} shows and movies in the guide.`;refresh()}catch(e){L.textContent='Could not load the full catalog, showing the starter list.'}})();
+addEventListener('claude:export',e=>e.detail.setRows('#list',(find($('q').value)||items).map(i=>({Title:i.t,Details:i.kind==='live'?`${i.lg} · ${fmt.format(i.when)} · ${i.net}`:i.s,'Stream on':i.svc.map(v=>S[v][0]).join(', '),'Also on':i.also.map(v=>S[v][0]).join(', ')}))));
+})();
+</script>
+</body>
+</html>

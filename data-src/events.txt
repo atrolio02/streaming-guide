@@ -1,0 +1,15 @@
+# start (Eastern, YYYY-MM-DDTHH:MM)|hours|label|title|services|live TV services|image
+# Services: netflix prime peacock paramount hulu hbo disney apple espn fox nflplus nba cw youtube
+2027-01-16T22:00|4|UFC|UFC Fight Night: Rodriguez vs Garcia (Dallas)|paramount||img/e1596.jpg
+2027-01-23T22:00|4|UFC|UFC Fight Night: Bonfim vs Brady (Las Vegas)|paramount||img/e1596.jpg
+2027-01-29T21:00|4|Boxing|Zuffa Boxing (Las Vegas)|paramount||img/e15787.jpg
+2027-01-30T22:00|4|UFC|UFC 336: Van vs Kape (Toronto)|paramount||img/e1596.jpg
+2027-02-06T22:00|4|UFC|UFC Fight Night: Salkilld vs Saint Denis (Sydney)|paramount||img/e1596.jpg
+2027-02-13T22:00|4|UFC|UFC Fight Night: Pyfer vs Nickal (Cleveland)|paramount||img/e1596.jpg
+2027-02-20T22:00|4|UFC|UFC 337 (Orlando)|paramount||img/e1596.jpg
+2027-02-14T18:30|4.5|NFL|Super Bowl LXI (SoFi Stadium)|espn,disney|yttv,hululive,fubo,sling|img/e6011.jpg
+2027-01-03T19:00|3|Awards|Critics' Choice Awards|peacock|yttv,hululive,fubo,sling|img/e6738.jpg
+2027-01-10T19:30|3.5|Awards|Golden Globe Awards|paramount|yttv,hululive,fubo,sling|img/e6736.jpg
+2027-02-07T19:00|3.5|Awards|Grammy Awards|hulu|yttv,hululive,fubo,sling|img/e6735.jpg
+2027-03-14T19:00|3.5|Awards|Academy Awards (Oscars)|hulu|yttv,hululive,fubo,sling|img/e6756.jpg
+2027-02-28T20:00|2.5|Awards|Actor Awards|netflix||img/e6730.jpg

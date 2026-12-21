@@ -1,0 +1,210 @@
+Stranger Things|netflix|show|sci-fi horror drama teens 80s
+Wednesday|netflix|show|comedy mystery fantasy teens addams
+Squid Game|netflix|show|thriller drama korean
+Bridgerton|netflix|show|romance period drama
+The Crown|netflix|show|drama history royal
+Ozark|netflix|show|crime drama thriller
+Black Mirror|netflix|show|sci-fi anthology thriller
+Cobra Kai|netflix|show|action comedy martial arts karate kid
+Outer Banks|netflix|show|teen drama adventure
+You|netflix|show|thriller crime
+Emily in Paris|netflix|show|comedy romance
+The Witcher|netflix|show|fantasy action
+Money Heist|netflix|show|crime thriller spanish heist
+The Diplomat|netflix|show|political drama thriller
+Ginny & Georgia|netflix|show|comedy drama family
+Virgin River|netflix|show|romance drama
+The Night Agent|netflix|show|action thriller
+3 Body Problem|netflix|show|sci-fi drama
+One Piece|netflix|show|fantasy adventure anime live action
+Adolescence|netflix|show|crime drama british
+Monster|netflix|show|true crime drama anthology
+Nobody Wants This|netflix|show|romance comedy
+Beef|netflix|show|comedy drama
+The Umbrella Academy|netflix|show|superhero sci-fi
+Narcos|netflix|show|crime drama drugs
+Orange Is the New Black|netflix|show|comedy drama prison
+Breaking Bad|netflix|show|crime drama
+Better Call Saul|netflix|show|crime drama legal
+Seinfeld|netflix|show|comedy sitcom classic
+Gilmore Girls|netflix|show|comedy drama family classic
+Arrested Development|netflix|show|comedy sitcom
+Suits|netflix,peacock|show|legal drama lawyers
+NCIS|paramount,netflix|show|crime procedural cbs
+Grey's Anatomy|hulu,netflix|show|medical drama abc greys
+Young Sheldon|netflix,hbo|show|comedy sitcom family
+Love Is Blind|netflix|show|reality dating
+Too Hot to Handle|netflix|show|reality dating
+Selling Sunset|netflix|show|reality real estate
+Love on the Spectrum|netflix|show|reality documentary dating
+Is It Cake?|netflix|show|reality cooking baking competition
+Nailed It!|netflix|show|reality cooking baking comedy
+Formula 1: Drive to Survive|netflix|show|sports documentary racing f1
+Quarterback|netflix|show|sports documentary nfl football
+Avatar: The Last Airbender|netflix,paramount|show|animated fantasy kids
+Ms. Rachel|netflix,youtube|show|kids preschool toddler
+KPop Demon Hunters|netflix|movie|animated musical family fantasy kpop
+Glass Onion|netflix|movie|mystery comedy knives out
+Red Notice|netflix|movie|action comedy heist
+Extraction|netflix|movie|action thriller
+Happy Gilmore 2|netflix|movie|comedy sports golf adam sandler
+Don't Look Up|netflix|movie|comedy satire
+The Irishman|netflix|movie|crime drama mob scorsese
+Bird Box|netflix|movie|horror thriller
+The Bear|hulu,disney|show|comedy drama cooking restaurant fx
+Only Murders in the Building|hulu,disney|show|comedy mystery
+The Handmaid's Tale|hulu|show|drama dystopian
+Abbott Elementary|hulu,disney|show|comedy sitcom mockumentary abc
+Shogun|hulu,disney|show|drama historical japan fx
+What We Do in the Shadows|hulu,disney|show|comedy horror vampires fx
+It's Always Sunny in Philadelphia|hulu,disney|show|comedy sitcom fx
+Reservation Dogs|hulu,disney|show|comedy drama fx
+Fargo|hulu|show|crime drama anthology fx
+Family Guy|hulu,disney|show|animated comedy adult fox
+American Dad!|hulu|show|animated comedy adult
+Bob's Burgers|hulu,disney|show|animated comedy fox
+Futurama|hulu|show|animated sci-fi comedy
+King of the Hill|hulu|show|animated comedy
+Solar Opposites|hulu|show|animated sci-fi comedy adult
+Paradise|hulu,disney|show|thriller drama sterling k brown
+Alien: Earth|hulu,disney|show|sci-fi horror fx
+The Kardashians|hulu,disney|show|reality
+The Bachelor|hulu|show|reality dating abc
+9-1-1|hulu|show|drama first responders abc
+High Potential|hulu|show|crime comedy drama abc
+Will Trent|hulu|show|crime drama abc
+How I Met Your Mother|hulu|show|comedy sitcom
+Modern Family|hulu,peacock|show|comedy sitcom family mockumentary
+Desperate Housewives|hulu|show|drama comedy mystery
+The Golden Girls|hulu|show|comedy sitcom classic
+Schitt's Creek|hulu|show|comedy sitcom
+Letterkenny|hulu|show|comedy canadian
+Rick and Morty|hulu,hbo|show|animated sci-fi comedy adult
+Dancing with the Stars|disney,hulu|show|reality competition dance abc
+Bluey|disney|show|kids animated preschool family
+The Simpsons|disney|show|animated comedy family
+The Mandalorian|disney|show|sci-fi star wars action
+Andor|disney|show|sci-fi star wars drama
+Loki|disney|show|superhero marvel sci-fi
+Daredevil: Born Again|disney|show|superhero marvel crime
+Percy Jackson and the Olympians|disney|show|fantasy adventure family kids
+Agatha All Along|disney|show|superhero marvel fantasy
+Moana 2|disney|movie|animated family musical kids
+Inside Out 2|disney|movie|animated family pixar kids
+Frozen|disney|movie|animated family musical kids
+Encanto|disney|movie|animated family musical kids
+Toy Story|disney|movie|animated family pixar kids
+Lilo & Stitch|disney|movie|family kids live action
+Avengers: Endgame|disney|movie|superhero marvel action
+Star Wars: A New Hope|disney|movie|sci-fi star wars classic
+Hamilton|disney|movie|musical broadway history
+The Last of Us|hbo|show|drama sci-fi horror zombies video game
+The White Lotus|hbo|show|comedy drama satire
+House of the Dragon|hbo|show|fantasy drama game of thrones
+Game of Thrones|hbo|show|fantasy drama
+Succession|hbo|show|drama family business
+Euphoria|hbo|show|teen drama
+The Sopranos|hbo|show|crime drama mob classic
+The Wire|hbo|show|crime drama classic
+The Pitt|hbo|show|medical drama hospital
+Hacks|hbo|show|comedy
+The Penguin|hbo|show|crime superhero batman dc
+Barry|hbo|show|comedy crime
+Veep|hbo|show|comedy political satire
+Curb Your Enthusiasm|hbo|show|comedy
+Sex and the City|hbo|show|comedy romance
+Friends|hbo|show|comedy sitcom classic
+The Big Bang Theory|hbo|show|comedy sitcom nerd
+Dune: Part Two|hbo|movie|sci-fi action epic
+Barbie|hbo|movie|comedy fantasy
+Superman|hbo|movie|superhero dc action
+Sinners|hbo|movie|horror drama vampires
+Harry Potter (films)|hbo|movie|fantasy family wizard
+The Office|peacock|show|comedy sitcom mockumentary nbc
+Parks and Recreation|peacock|show|comedy sitcom mockumentary nbc
+Saturday Night Live|peacock|show|comedy sketch live nbc snl
+Two and a Half Men|peacock,yttv,philo|show|comedy sitcom charlie sheen 2 1/2 half men
+America's Got Talent|peacock,nbc|show|reality talent competition agt nbc
+The Voice|peacock,nbc|show|reality singing competition music nbc
+Love Island USA|peacock|show|reality dating
+The Traitors|peacock|show|reality competition game
+Poker Face|peacock|show|mystery comedy crime
+Bel-Air|peacock|show|drama fresh prince
+Law & Order: SVU|peacock,hulu|show|crime procedural nbc svu
+Chicago Fire|peacock|show|drama first responders nbc one chicago
+Chicago P.D.|peacock|show|crime drama nbc one chicago
+Chicago Med|peacock|show|medical drama nbc one chicago
+Brooklyn Nine-Nine|peacock|show|comedy sitcom cops
+The Real Housewives|peacock|show|reality bravo
+Below Deck|peacock|show|reality bravo yacht
+Twisted Metal|peacock|show|action comedy video game
+The Day of the Jackal|peacock|show|thriller spy
+Survivor|paramount|show|reality competition cbs
+Big Brother|paramount|show|reality competition cbs
+Tulsa King|paramount|show|crime drama stallone
+Landman|paramount|show|drama western oil texas taylor sheridan
+Mayor of Kingstown|paramount|show|crime drama taylor sheridan
+1883|paramount|show|western drama yellowstone taylor sheridan
+1923|paramount|show|western drama yellowstone taylor sheridan
+Lioness|paramount|show|spy thriller action taylor sheridan
+Star Trek: Strange New Worlds|paramount|show|sci-fi
+Yellowjackets|paramount|show|drama horror thriller showtime
+Dexter: Resurrection|paramount|show|crime drama thriller showtime
+Tracker|paramount|show|crime drama cbs
+Fire Country|paramount|show|drama first responders cbs
+Ghosts|paramount|show|comedy sitcom cbs
+Matlock|paramount|show|legal drama cbs
+Frasier|paramount|show|comedy sitcom
+Criminal Minds: Evolution|paramount|show|crime procedural
+South Park|paramount|show|animated comedy adult satire
+SpongeBob SquarePants|paramount|show|kids animated nickelodeon
+PAW Patrol|paramount|show|kids animated preschool nickelodeon
+Top Gun: Maverick|paramount|movie|action
+Mission: Impossible (films)|paramount|movie|action spy thriller tom cruise
+Sonic the Hedgehog 3|paramount|movie|family kids video game action
+The Boys|prime|show|superhero action comedy
+Reacher|prime|show|action crime thriller
+Fallout|prime|show|sci-fi action video game
+The Lord of the Rings: The Rings of Power|prime|show|fantasy epic
+Jack Ryan|prime|show|action spy thriller
+The Marvelous Mrs. Maisel|prime|show|comedy period
+Invincible|prime|show|animated superhero action adult
+Gen V|prime|show|superhero action teens
+The Summer I Turned Pretty|prime|show|teen romance drama
+Bosch|prime|show|crime drama detective
+Clarkson's Farm|prime|show|reality documentary farming
+Jury Duty|prime|show|comedy reality mockumentary
+Mr. & Mrs. Smith|prime|show|action spy comedy
+Road House|prime|movie|action
+Red One|prime|movie|action comedy christmas holiday
+Severance|apple|show|sci-fi thriller drama office
+Ted Lasso|apple|show|comedy sports soccer
+Slow Horses|apple|show|spy thriller british
+The Morning Show|apple|show|drama
+Shrinking|apple|show|comedy drama
+Silo|apple|show|sci-fi drama mystery
+Foundation|apple|show|sci-fi epic
+The Studio|apple|show|comedy hollywood
+Pluribus|apple|show|sci-fi drama vince gilligan
+For All Mankind|apple|show|sci-fi drama space
+F1 The Movie|apple|movie|sports racing action brad pitt
+NFL|prime,netflix,peacock,paramount,fox,espn,nflplus,yttv|sport|football nfl pro sunday ticket thursday sunday monday night
+College football|espn,fox,paramount,peacock,hbo,cw|sport|football ncaa college bowl playoff cfp
+NBA|peacock,prime,espn,nba|sport|basketball nba pro
+College basketball|espn,peacock,paramount,fox,hbo|sport|basketball ncaa college march madness
+WNBA|prime,espn,peacock|sport|basketball women wnba
+NHL|espn,hbo,hulu,disney|sport|hockey nhl
+MLB|fox,espn,netflix,peacock,apple,mlbtv|sport|baseball mlb
+Premier League|peacock,nbc|sport|soccer football english epl premier league
+UEFA Champions League|paramount|sport|soccer football europe champions league
+MLS|apple|sport|soccer football mls messi
+Formula 1|apple|sport|racing f1 motorsport
+NASCAR|fox,prime,peacock,hbo|sport|racing motorsport nascar
+UFC|paramount|sport|mma fighting ufc combat
+WWE Raw|netflix|sport|wrestling wwe raw
+WWE SmackDown|usa|sport|wrestling wwe smackdown
+WWE premium live events|espn|sport|wrestling wwe wrestlemania royal rumble
+Boxing|netflix,prime,dazn|sport|boxing fighting combat
+Golf (PGA Tour)|paramount,peacock,espn|sport|golf pga masters
+Tennis|espn,hbo,tennischannel|sport|tennis grand slam us open wimbledon
+Olympics|peacock,nbc|sport|olympics winter summer

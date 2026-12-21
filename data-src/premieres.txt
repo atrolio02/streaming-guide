@@ -1,0 +1,45 @@
+2027-01-01|Schooled!||netflix
+2027-01-05|Will Trent|5|hulu
+2027-01-05|High Potential|3|hulu
+2027-01-06|The Masked Singer|15|hulu
+2027-01-06|Shifting Gears|3|hulu
+2027-01-06|Baywatch||hulu
+2027-01-06|The Rookie|9|hulu
+2027-01-06|The Rookie: North||hulu
+2027-01-06|The Price Is Right at Night|6|paramount
+2027-01-07|The Pitt|3|hbo
+2027-01-13|Criminal||prime
+2027-01-13|Fallout Shelter: The Experiment||prime
+2027-01-13|The Spot||hulu,disney
+2027-01-14|The Traitors|5|peacock
+2027-01-14|3 Body Problem|2|netflix
+2027-01-14|Grown Ups||netflix
+2027-01-15|Mayor of Kingstown (final season)|5|paramount
+2027-01-20|Ahsoka|2|disney
+2027-01-20|Bloodaxe||prime
+2027-01-20|The Ms. Pat Show|6|paramount
+2027-01-21|Ginny & Georgia|4|netflix
+2027-01-21|Matlock|3|paramount
+2027-01-22|Neuromancer||apple
+2027-01-23|Blue Planet III||amcplus
+2027-01-24|Common Side Effects|2|hbo
+2027-01-26|NCIS: Sydney|4|paramount
+2027-01-27|She's Fine||apple
+2027-02-01|Murder in a Small Town|3|hulu
+2027-02-04|The One Piece||netflix
+2027-02-07|I Love LA|2|hbo
+2027-02-08|American Idol||hulu
+2027-02-08|Sunset P.I.||peacock
+2027-02-10|Barber Shop||prime
+2027-02-10|Prodigies||apple
+2027-02-12|Einstein||paramount
+2027-02-15|The Land||hulu
+2027-02-17|Overcompensating|2|prime
+2027-02-17|Invincible|5|prime
+2027-02-18|The Age of Innocence||netflix
+2027-02-19|Presumed Innocent|2|apple
+2027-02-24|Survivor|52|paramount
+2027-02-24|Ballard|2|prime
+2027-03-17|The Studio||apple
+2027-03-21|The Bachelor|30|hulu
+2027-03-31|The Morning Show (final season)|5|apple
