@@ -62,7 +62,7 @@ h2{font-size:21px;margin:26px 0 10px;font-weight:800}
 .card li.on{font-weight:600}
 .rrow{grid-column:1/-1}.rem summary{cursor:pointer;display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:600;color:var(--acc);list-style:none}.rem summary::-webkit-details-marker{display:none}.rem summary::before{content:'+ '}.rem[open] summary::before{content:'– '}.rmenu{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0}.rmenu a,.rmenu button{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;min-height:40px;cursor:pointer}
 .card li:not(.none){display:flex;justify-content:space-between;align-items:center;gap:10px}
-.watch{flex:none;font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;border:2px solid var(--line);color:var(--ink);min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}.watch.on{border-color:transparent;color:#fff}.watch:focus-visible{outline:3px solid var(--acc)}
+.watch{flex:none;font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;border:2px solid var(--line);color:var(--ink);min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}.sc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px}.sc b{font-size:20px;font-variant-numeric:tabular-nums}.sc i{font-style:normal;font-size:14px;color:var(--mute)}.sc a{font-size:14px;font-weight:600;color:var(--ink);padding:6px 0}.watch.on{border-color:transparent;color:#fff}.watch:focus-visible{outline:3px solid var(--acc)}
 .card .none{color:var(--mute);font-size:15px;border:0}
 .open{font-size:14px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:8px;color:#fff;white-space:nowrap}
 .sec{border-top:1px solid var(--line);margin-top:30px;padding-top:6px}
@@ -130,7 +130,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:30px}
 </section>
 </div></main>
 <footer class="band"><div class="in">
-Free and ad-free. Live games, scores and channels come from ESPN's public scoreboards and refresh about every 15 minutes. Shows come from <a href="https://www.tvmaze.com" style="color:inherit">TVmaze</a> (posters and schedules, CC BY-SA), and season counts and movies from Wikidata. The catalog rebuilds every night. A "streams on" label means the service makes the show or is its usual next-day home. "Likely on" is a best guess, so check the app, since titles move between services. Fights, awards and premieres are hand-checked. Not affiliated with any streaming service.
+Free and ad-free. Live games, scores and channels come from ESPN's public scoreboards. Scores refresh every 30 seconds while the page is open, and the schedule about every 15 minutes. Shows come from <a href="https://www.tvmaze.com" style="color:inherit">TVmaze</a> (posters and schedules, CC BY-SA), and season counts and movies from Wikidata. The catalog rebuilds every night. A "streams on" label means the service makes the show or is its usual next-day home. "Likely on" is a best guess, so check the app, since titles move between services. Fights, awards and premieres are hand-checked. Not affiliated with any streaming service.
 </div></footer>
 <script>
 (async()=>{
@@ -185,7 +185,10 @@ const curated=new Set(items.map(i=>i.t.toLowerCase().replace(/[^a-z0-9]/g,'')));
 const soon=[];
 PREMIERES.trim().split('\n').filter(Boolean).forEach(l=>{const[d,t,se,sv]=l.split('|');soon.push({kind:'prem',t,when:new Date(d+'T12:00:00-05:00'),se,svc:sv.split(','),also:[]})});
 const SPORTW={'NFL':'football pro','College football':'football college ncaa bowl','NBA':'basketball pro','WNBA':'basketball women pro','College basketball':'basketball college ncaa men','Women\'s college basketball':'basketball college ncaa women','NHL':'hockey pro','MLB':'baseball pro','Premier League':'soccer football epl english','MLS':'soccer','Champions League':'soccer football ucl','UFC':'mma fight fights','Boxing':'fight fights','WWE Raw':'wrestling','Awards':'awards show'};
-const liveItems=L=>(L.events||[]).map(e=>({kind:'live',id:e.id,lg:e.lg,t:e.t,when:new Date(e.start),dur:+e.dur||3,net:e.net||'',svc:(e.svc||[]).filter(v=>S[v]),also:(e.also||[]).filter(v=>S[v]),state:e.state||'',detail:e.detail||'',score:e.score||'',logos:e.logos||[],img:e.img||'',g:`${e.lg} ${SPORTW[e.lg]||''} live game`}));
+/* newest scores fetched straight from ESPN by this page: id -> {state,detail,score,at} */
+const SC=new Map();
+const fresh=e=>{const c=SC.get(e.id);return c&&c.at>(Date.parse(LV.updated)||0)?{...e,...c}:e};
+const liveItems=L=>(L.events||[]).map(fresh).map(e=>({kind:'live',id:e.id,lg:e.lg,t:e.t,when:new Date(e.start),dur:+e.dur||3,net:e.net||'',svc:(e.svc||[]).filter(v=>S[v]),also:(e.also||[]).filter(v=>S[v]),state:e.state||'',detail:e.detail||'',score:e.score||'',logos:e.logos||[],img:e.img||'',g:`${e.lg} ${SPORTW[e.lg]||''} live game`}));
 items.push(...liveItems(LV));
 const norm=s=>s.toLowerCase().replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9+ ]/g,' ');
 const prep=i=>i.n=' '+norm(`${i.t} ${i.g} ${i.kind} ${i.lg||''} ${i.net||''} `+i.svc.map(v=>S[v][0]).join(' ')+(i.yr?' '+i.yr:''))+' ';
@@ -238,9 +241,12 @@ const ESPNGAME={'NFL':'nfl/game','College football':'college-football/game','NBA
 const liveLink=(v,i)=>v==='espn'&&(OS||tvOn)&&ESPNGAME[i.lg]&&/^\d+$/.test(i.id)?`https://www.espn.com/${ESPNGAME[i.lg]}/_/gameId/${i.id}`:LIVEURL[v]||(S[v][3]?S[v][3]+encodeURIComponent(gameQ(i)):S[v][2]);
 const liveChip=(v,i)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${liveLink(v,i)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
 const chip=(v,t)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${link(v,t)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
+const scText=i=>[i.score,i.state==='in'?i.detail:''];
+const scoreBox=i=>{if(st(i)!=='on'||!/^\d+$/.test(i.id)||!ESPNGAME[i.lg])return'';const[a,b]=scText(i);
+ return`<span class="sc" data-sc="${i.id}"><b>${esc(a)}</b><i>${esc(b)}</i><a class="box" href="https://www.espn.com/${ESPNGAME[i.lg]}/_/gameId/${i.id}" target="_blank" rel="noopener">Full live score</a></span>`};
 const row=i=>{
  let sub=i.s,cls='',tag='';
- if(i.kind==='live'){const s=st(i);sub=[i.lg,fmt.format(i.when),i.net,stat(i)].filter(Boolean).join(' · ');cls=s==='past'?' past':s==='on'?' on':'';if(s==='on')tag='<span class="tag">Live</span>'}
+ if(i.kind==='live'){const s=st(i);sub=[i.lg,fmt.format(i.when),i.net,scoreBox(i)?'':stat(i)].filter(Boolean).join(' · ');cls=s==='past'?' past':s==='on'?' on':'';if(s==='on')tag='<span class="tag">Live</span>'}
  else if(i.kind==='prem'){sub=`${i.se?'Season '+i.se:'New'} · ${fmtD.format(i.when)}`}
  else if(i.cur)sub=`${i.s} · ${i.g.split(' ').slice(0,3).join(', ')}`;
  else{const yrs=i.kind==='show'?(i.yr+(i.end?'–'+i.end:i.stt==='r'?'–now':'')):i.yr;sub=[i.kind==='show'?'Series':'Movie',yrs,i.ns?i.ns+' season'+(i.ns>1?'s':''):'',i.net,i.g.split(' ').slice(0,3).join(', ')].filter(Boolean).join(' · ')}
@@ -248,7 +254,7 @@ const row=i=>{
  const lk=i.lk&&i.lk.length?`<div class="likely">Likely on ${i.lk.map(v=>`<a href="${S[v][2]}" target="_blank" rel="noopener" style="color:inherit">${esc(S[v][0])}</a>`).join(', ')} <span style="color:var(--mute)">(check, it can move)</span></div>`:'';
  const buy=(i.kind==='show'||i.kind==='movie')?`<div class="buy">Buy or rent: ${BUY.map(([n,u])=>`<a href="${u}${encodeURIComponent(i.t)}" target="_blank" rel="noopener">${n}</a>`).join(' ')} <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(i.t)}" target="_blank" rel="noopener">All options</a></div>`:'';
  const also=i.also.length?`<div class="also">Also on ${i.also.map(v=>`<a href="${S[v][2]}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`).join(', ')}</div>`:'';
- return`<div class="row${cls}"><div class="ti">${thumb(i)}<div><b>${tag}${esc(i.t)}</b><small>${esc(sub)}</small>${i.kind==='live'?cd(i):''}${nx}</div></div><div class="svcs">${i.svc.map(v=>i.kind==='live'?liveChip(v,i):chip(v,i.kind==='sport'?'':i.t)).join('')}</div>${also}${lk}${buy}${remind(i)?`<div class="rrow">${remind(i)}</div>`:''}</div>`};
+ return`<div class="row${cls}"><div class="ti">${thumb(i)}<div><b>${tag}${esc(i.t)}</b><small>${esc(sub)}</small>${i.kind==='live'?scoreBox(i)+cd(i):''}${nx}</div></div><div class="svcs">${i.svc.map(v=>i.kind==='live'?liveChip(v,i):chip(v,i.kind==='sport'?'':i.t)).join('')}</div>${also}${lk}${buy}${remind(i)?`<div class="rrow">${remind(i)}</div>`:''}</div>`};
 const EVSPORT={"NFL": 15768, "College football": 10179, "NBA": 7671, "College basketball": 9367, "NHL": 79777, "Premier League": 7888, "UFC": 1596, "WWE Raw": 802, "Boxing": 6866};
 const POSTER='https://static.tvmaze.com/uploads/images/medium_portrait/';
 const thumb=i=>{if(i.kind==='live'&&i.logos&&i.logos.length===2)return`<span class="th lg"><img src="${esc(i.logos[0])}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><img src="${esc(i.logos[1])}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span>`;
@@ -292,7 +298,7 @@ const appHref=web=>{let u;try{u=new URL(web)}catch(e){return null}
  const to=a[2]||web;
  if(OS==='ios')return typeof a[3]==='string'?(/\/gameId\//.test(web)?web:a[3]):a[3]?to:null;
  return intent(to,a[1],web)};
-document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[target="_blank"]');if(!a||a.closest('.src,.rmenu'))return;
+document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[target="_blank"]');if(!a||a.closest('.src,.rmenu'))return;if(tvOn&&a.matches('.box'))return;
  if(a.closest('.buy')&&a.hostname==='www.amazon.com')return; /* the Prime Video app address would lose the title being bought */
  const h=appHref(a.href);if(h){a.href=h;a.removeAttribute('target')}},true);
 const has=i=>i.svc.concat(i.also).some(v=>mine.has(v));
@@ -332,17 +338,35 @@ const renderSoon=()=>{
  $('soonList').innerHTML=html||'<div class="empty">Nothing coming up matches that search.</div>'};
 /* Live view */
 const LSVC=['netflix','prime','peacock','paramount','espn','fox','hbo','nflplus','nba','cw','hulu','disney'];
+/* Live scores: while the page is open, ask ESPN's public scoreboard every 30 s, only for leagues with a game under way. If it fails, the 15-minute file still shows. */
+const SCPATH={'NFL':'football/nfl','College football':'football/college-football','NBA':'basketball/nba','WNBA':'basketball/wnba','College basketball':'basketball/mens-college-basketball',"Women's college basketball":'basketball/womens-college-basketball','NHL':'hockey/nhl','MLB':'baseball/mlb','Premier League':'soccer/eng.1','MLS':'soccer/usa.1','Champions League':'soccer/uefa.champions'};
+const etDay=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d).replace(/-/g,'');
+let scAt=null,scBusy=false;
+const pollScores=async()=>{if(scBusy||document.hidden)return;
+ const now=Date.now(),want=new Set(),byId=new Map();
+ for(const i of items)if(i.kind==='live'&&SCPATH[i.lg]&&/^\d+$/.test(i.id)&&i.state!=='post'&&i.when<=now&&now-i.when<8*3600e3){byId.set(i.id,i);want.add(`${SCPATH[i.lg]}/scoreboard?dates=${etDay(i.when)}&limit=300${i.lg.includes('ollege basketball')?'&groups=50':''}`)}
+ if(!want.size)return;
+ scBusy=true;let moved=false,ok=false;
+ await Promise.all([...want].map(async u=>{try{const res=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+u,{signal:AbortSignal.timeout(15000)});if(!res.ok)return;const d=await res.json();ok=true;
+  for(const e of d.events||[]){if(!byId.has(e.id))continue;const c=(e.competitions||[])[0]||{},y=(e.status||{}).type||{};
+   const T=[...(c.competitors||[])].sort((a,b)=>(a.homeAway!=='away')-(b.homeAway!=='away'));
+   const n={state:y.state||'',detail:y.shortDetail||'',score:y.state!=='pre'&&T.length===2?T.map(x=>`${(x.team||{}).abbreviation||''} ${x.score??''}`).join(' - '):'',at:Date.now()};
+   SC.set(e.id,n);for(const i of items)if(i.kind==='live'&&i.id===e.id){if(i.state!==n.state)moved=true;i.state=n.state;i.detail=n.detail;i.score=n.score}}}catch(x){}}));
+ scBusy=false;if(!ok)return;scAt=new Date();
+ if(moved&&!document.querySelector('details[open]')){refresh();return}
+ for(const el of document.querySelectorAll('.sc')){const i=items.find(x=>x.id===el.dataset.sc);if(!i)continue;const[a,b]=scText(i);el.children[0].textContent=a;el.children[1].textContent=b}};
+setInterval(pollScores,30000);document.addEventListener('visibilitychange',pollScores);
 const renderLive=()=>{
  const ev=items.filter(i=>i.kind==='live'&&st(i)!=='past').sort((a,b)=>a.when-b.when);
  const on=ev.filter(i=>st(i)==='on');
- $('lsum').textContent=`Scores and times updated ${LV.updated?fmtT.format(new Date(LV.updated)):'recently'}, shown in your time zone. ${on.length?on.length+' live right now.':'Nothing from the guide is live this minute. Here is what starts next.'}`;
+ $('lsum').textContent=`${scAt?`Live scores checked at ${fmtT.format(scAt)}, every 30 seconds while this page is open.`:`Scores updated ${LV.updated?fmtT.format(new Date(LV.updated)):'recently'}.`} Times are in your time zone. ${on.length?on.length+' live right now.':'Nothing from the guide is live this minute. Here is what starts next.'}`;
  $('nowList').innerHTML=on.length?'<h2>Live right now</h2>'+order(on).map(row).join(''):'<h2>Starting next</h2>'+ev.slice(0,4).map(row).join('');
  const today=dayKey(new Date());
  const keys=[...LSVC].sort((a,b)=>mine.has(b)-mine.has(a));
  $('lgrid').innerHTML=keys.map(v=>{
   const e=ev.filter(i=>i.svc.includes(v));const nowE=e.filter(i=>st(i)==='on'),nx=e.filter(i=>st(i)==='next').slice(0,3-Math.min(nowE.length,2));
   const go=(i,on)=>`<a class="watch${on?' on':''}" style="${on?color(v):''}" href="${liveLink(v,i)}" target="_blank" rel="noopener">${on?'Watch now':'Go to game'}</a>`;
-  const li=nowE.map(i=>`<li class="on"><div><span class="tag">Live</span>${esc(i.t)}<small>${esc(i.lg)} · ${esc(stat(i)||'started '+fmtT.format(i.when))}</small></div>${go(i,1)}</li>`).join('')+nx.map(i=>`<li><div>${esc(i.t)}<small>${esc(i.lg)} · ${dayKey(i.when)===today?'Today '+fmtT.format(i.when):fmt.format(i.when)}</small>${cd(i)}${remind(i)}</div>${go(i,0)}</li>`).join('');
+  const li=nowE.map(i=>`<li class="on"><div><span class="tag">Live</span>${esc(i.t)}<small>${esc(i.lg)} · ${esc(!scoreBox(i)&&stat(i)||'started '+fmtT.format(i.when))}</small>${scoreBox(i)}</div>${go(i,1)}</li>`).join('')+nx.map(i=>`<li><div>${esc(i.t)}<small>${esc(i.lg)} · ${dayKey(i.when)===today?'Today '+fmtT.format(i.when):fmt.format(i.when)}</small>${cd(i)}${remind(i)}</div>${go(i,0)}</li>`).join('');
   return`<div class="card"><header><h3>${esc(S[v][0])}${mine.has(v)?' ✓':''}</h3><a class="open" style="${color(v)}" href="${S[v][2]}" target="_blank" rel="noopener">Open</a></header><ul>${li||'<li class="none">No live sports in the guide for the next two weeks. Shows and movies are always on demand.</li>'}</ul></div>`}).join('')+
   `<div class="card"><header><h3>Live TV services</h3></header><ul><li>YouTube TV, Hulu + Live TV, Fubo and Sling stream the live channels (ABC, CBS, FOX, NBC, ESPN, TNT and more) all day, so every game above on those channels is live there too.<small>${LIVE.map(v=>`<a href="${S[v][2]}" target="_blank" rel="noopener" style="color:inherit">${esc(S[v][0])}</a>`).join(' · ')}</small></li></ul></div>`;
  $('lmore').hidden=!sampleFn};
@@ -379,7 +403,7 @@ $('tog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('f').addEventListener('submit',e=>{e.preventDefault();if(mode==='live')location.hash='search';else refresh();$('q').blur()});
 $('q').addEventListener('input',()=>{store('sg-q',$('q').value);if(mode==='live')location.hash='search';else refresh()});
 {const s=load('sg-q');$('q').value=s===null?'NFL football':s}
-drawTog();setMode(['#live','#soon'].includes(location.hash)?location.hash.slice(1):'search');
+drawTog();setTimeout(pollScores,0);setMode(['#live','#soon'].includes(location.hash)?location.hash.slice(1):'search');
 setInterval(()=>{mode==='live'&&renderLive()},60000);
 setInterval(async()=>{const L=await getJ('data/live.json?t='+Date.now(),null);if(!L||!L.events||L.updated===LV.updated)return;LV=L;for(let k=items.length-1;k>=0;k--)if(items[k].kind==='live')items.splice(k,1);const n=liveItems(L);n.forEach(prep);items.push(...n);if(!document.querySelector('details[open]'))refresh()},300000);
 (async()=>{try{const d=await window.claude?.use?.('downloads');if(d){dlFn=d;refresh()}}catch(e){}})();
