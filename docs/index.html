@@ -62,7 +62,7 @@ h2{font-size:21px;margin:26px 0 10px;font-weight:800}
 .card li.on{font-weight:600}
 .rrow{grid-column:1/-1}.rem summary{cursor:pointer;display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:600;color:var(--acc);list-style:none}.rem summary::-webkit-details-marker{display:none}.rem summary::before{content:'+ '}.rem[open] summary::before{content:'– '}.rmenu{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0}.rmenu a,.rmenu button{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;min-height:40px;cursor:pointer}
 .card li:not(.none){display:flex;justify-content:space-between;align-items:center;gap:10px}
-.watch{flex:none;font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;border:2px solid var(--line);color:var(--ink);min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}.sc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px}.sc b{font-size:20px;font-variant-numeric:tabular-nums}.sc i{font-style:normal;font-size:14px;color:var(--mute)}.sc a{font-size:14px;font-weight:600;color:var(--ink);padding:6px 0}.watch.on{border-color:transparent;color:#fff}.watch:focus-visible{outline:3px solid var(--acc)}
+.watch{flex:none;font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;border:2px solid var(--line);color:var(--ink);min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}.sc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px}.sc b{font-size:20px;font-variant-numeric:tabular-nums}.sc i{font-style:normal;font-size:14px;color:var(--mute)}.sc a{font-size:14px;font-weight:600;color:var(--ink);padding:6px 0}#tvBar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;background:#16141c;color:#fff;border:2px solid #fff;border-radius:10px;padding:14px 20px;font-size:18px;max-width:90vw}#tvBar[hidden]{display:none}#tvBar a{color:#fff;font-weight:600;margin-left:8px}.watch.on{border-color:transparent;color:#fff}.watch:focus-visible{outline:3px solid var(--acc)}
 .card .none{color:var(--mute);font-size:15px;border:0}
 .open{font-size:14px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:8px;color:#fff;white-space:nowrap}
 .sec{border-top:1px solid var(--line);margin-top:30px;padding-top:6px}
@@ -87,6 +87,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:30px}
 <header class="band"><div class="in">
 <h1>What's on, and where</h1>
 <p>Search over 12,000 shows and movies, any genre, team, sport or fight, and see where to stream, buy or rent it. Tap Live for what's on right now, or Coming soon for new seasons, movies, fights and big events.</p>
+<div id="tvBar" role="status" hidden></div>
 <div class="modes"><button type="button" id="mSearch" aria-pressed="true">Search</button><button type="button" id="mLive" aria-pressed="false"><span class="dot"></span>Live now</button><button type="button" id="mSoon" aria-pressed="false">Coming soon</button></div>
 <form id="f" role="search"><input id="q" type="search" placeholder="Try NFL football, comedy, hockey, The Office…" aria-label="Search shows, movies, genres and sports" autocomplete="off"><button class="go" type="submit">Find</button></form>
 <div class="chips" id="chips"></div>
@@ -123,7 +124,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:30px}
 <div class="tvg">
 <div><h3>Easiest: send it from your phone</h3><p>iPhone with an Apple TV or AirPlay TV (most Samsung, LG, Vizio, Roku): open the guide, swipe down for Control Center, tap Screen Mirroring and pick your TV. Android with a Chromecast or Google TV: open the guide in Chrome, tap the three dots, then Cast, and pick your TV.</p></div>
 <div><h3>Open it in the TV's own browser</h3><p>Samsung (Internet app), LG (Web Browser app) and Fire TV (Silk Browser) can open the page directly. Type the guide's link once, then save it as a bookmark so it's one click next time. Roku and Apple TV have no web browser, so use the phone option.</p></div>
-<div><h3>Google TV (TCL, Sony, Hisense): open the apps</h3><p>Install the free TV Bro browser from the TV's Play Store, open this guide in it, and turn on the switch below. The service buttons then open the TV's apps. Other TV browsers may not allow it. If a button stops working, turn the switch off.</p><p class="toggles"><button type="button" id="tvApps" aria-pressed="false">Open TV apps: off</button></p></div>
+<div><h3>Google TV (TCL, Sony, Hisense): open the apps</h3><p>Install the free TV Bro browser from the TV's Play Store, open this guide in it, and turn on the switch below. The service buttons then open the TV's apps. The first time, a button may try a few ways before one works, and it remembers that one. Other TV browsers may not allow it.</p><p class="toggles"><button type="button" id="tvApps" aria-pressed="false">Open TV apps: off</button></p></div>
 <div><h3>From a laptop</h3><p>In Chrome, click the three dots, then Cast, and pick a Chromecast or Google TV. On a Mac, use the Screen Mirroring button for an AirPlay TV. Or plug the laptop into the TV with an HDMI cable.</p></div>
 </div>
 <p style="color:var(--mute);font-size:15px;margin-top:12px">The guide's address is atrolio02.github.io/streaming-guide. It opens on any phone, computer or TV browser without signing in, and anyone you send it to can use it.</p>
@@ -238,7 +239,7 @@ const LIVEURL={espn:'https://www.espn.com/watch/',paramount:'https://www.paramou
 const gameQ=i=>{const m=i.t.split(/ at | vs /);if(m.length===2&&i.lg!=='College football')return m.map(s=>s.trim().split(/\s+/).pop()).join(' ');return(i.t.split(':')[0]||i.t).trim()};
 /* On phones an ESPN game opens its own page, an address the ESPN app claims */
 const ESPNGAME={'NFL':'nfl/game','College football':'college-football/game','NBA':'nba/game','WNBA':'wnba/game','College basketball':'mens-college-basketball/game',"Women's college basketball":'womens-college-basketball/game','NHL':'nhl/game','MLB':'mlb/game','Premier League':'soccer/match','MLS':'soccer/match','Champions League':'soccer/match'};
-const liveLink=(v,i)=>v==='espn'&&(OS||tvOn)&&ESPNGAME[i.lg]&&/^\d+$/.test(i.id)?`https://www.espn.com/${ESPNGAME[i.lg]}/_/gameId/${i.id}`:LIVEURL[v]||(S[v][3]?S[v][3]+encodeURIComponent(gameQ(i)):S[v][2]);
+const liveLink=(v,i)=>v==='espn'&&OS&&ESPNGAME[i.lg]&&/^\d+$/.test(i.id)?`https://www.espn.com/${ESPNGAME[i.lg]}/_/gameId/${i.id}`:LIVEURL[v]||(S[v][3]?S[v][3]+encodeURIComponent(gameQ(i)):S[v][2]);
 const liveChip=(v,i)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${liveLink(v,i)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
 const chip=(v,t)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${link(v,t)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
 const scText=i=>[i.score,i.state==='in'?i.detail:''];
@@ -285,20 +286,62 @@ const APPS=[
 const UA=navigator.userAgent,isTV=/\bTV\b|AFT|BRAVIA|SMART-TV/i.test(UA);
 const OS=isTV?'':/Android/i.test(UA)?'android':/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'ios':'';
 /* Google TV / Android TV: off until switched on in the TV section, because only some TV browsers can hand a link to an app and a page cannot tell which.
-   [Android TV package, address its TV app opens] */
-const TVAPPS={'www.netflix.com':['com.netflix.ninja','https://www.netflix.com/title'],'www.amazon.com':['com.amazon.amazonvideo.livingroom','https://app.primevideo.com/'],'www.peacocktv.com':['com.peacocktv.peacockandroid','https://www.peacocktv.com/watch/home'],'www.paramountplus.com':['com.cbs.ott','https://www.paramountplus.com/'],'www.hulu.com':['com.hulu.livingroomplus','https://www.hulu.com/hub/home'],'www.hbomax.com':['com.wbd.stream','https://play.hbomax.com/'],'www.disneyplus.com':['com.disney.disneyplus','https://www.disneyplus.com/'],'tv.apple.com':['com.apple.atve.androidtv.appletv','https://tv.apple.com/'],'www.espn.com':['com.espn.score_center',''],'www.foxone.com':['com.fox.foxone','https://www.foxone.com/'],'www.youtube.com':['com.google.android.youtube.tv',''],'tv.youtube.com':['com.google.android.youtube.tvunplugged','https://tv.youtube.com/'],'tubitv.com':['com.tubitv','https://tubitv.com/'],'pluto.tv':['tv.pluto.android','https://pluto.tv/en/live-tv']};
+   host: [TV app start screens (package/activity), more links to try if none of those start]. A start screen opens whether or not the app accepts web links. */
+const TVAPPS={
+'www.netflix.com':[['com.netflix.ninja/.MainActivity'],['netflix://']],
+'www.amazon.com':[['com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity','com.amazon.amazonvideo.livingroom/.ui.LauncherActivity'],['https://app.primevideo.com/']],
+'www.peacocktv.com':[['com.peacocktv.peacockandroid/com.peacock.peacocktv.GoogleMainActivity'],['https://www.peacocktv.com/watch/home']],
+'www.paramountplus.com':[['com.cbs.ott/com.paramount.android.pplus.features.splash.tv.SplashMediatorActivity'],['https://www.paramountplus.com/']],
+'www.hulu.com':[['com.hulu.livingroomplus/.WKFactivity'],['hulu://']],
+'www.hbomax.com':[['com.wbd.stream/com.wbd.beam.BeamActivity','com.wbd.hbomax/com.wbd.beam.BeamActivity'],['https://play.hbomax.com/','hbomax://deeplink']],
+'www.disneyplus.com':[['com.disney.disneyplus/com.bamtechmedia.dominguez.main.MainActivity'],['https://www.disneyplus.com/']],
+'tv.apple.com':[['com.apple.atve.androidtv.appletv/.MainActivity'],['https://tv.apple.com/']],
+'www.espn.com':[['com.espn.score_center/com.espn.startup.presentation.StartupActivity'],['https://www.espn.com/']],
+'www.foxone.com':[['com.fox.foxone/com.app.android.MainActivity'],['https://www.foxone.com/']],
+'www.youtube.com':[['com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity'],['vnd.youtube://']],
+'tv.youtube.com':[['com.google.android.youtube.tvunplugged/com.google.android.apps.youtube.tvunplugged.activity.MainActivity','com.google.android.youtube.tvunplugged/com.google.android.apps.youtube.tvunplugged.activity.ChrobaltMainActivity'],['https://tv.youtube.com/']],
+'tubitv.com':[['com.tubitv/com.tubitv.activities.MainActivity'],['https://tubitv.com/']],
+'pluto.tv':[['tv.pluto.android/tv.pluto.android.EntryPoint','tv.pluto.android/com.paramount.android.pplus.features.splash.tv.SplashMediatorActivity'],['https://pluto.tv/en/live-tv']],
+'www.crunchyroll.com':[['com.crunchyroll.crunchyroid/com.crunchyroll.crunchyroid.splash.ui.SplashActivity'],['crunchyroll://']],
+'www.philo.com':[['com.philo.philo.google/com.philo.philo.app.activity.MainActivity'],[]],
+'www.sling.com':[['com.sling/com.sling.MainActivity'],[]],
+'www.dazn.com':[['com.dazn/com.dazn.MainActivity'],[]],
+'www.nba.com':[['com.nbaimd.gametime.nba2011/com.nba.tv.ui.splash.SplashActivity'],['gametime://']],
+'www.mlb.com':[['com.bamnetworks.mobile.android.gameday.atbat/mlb.atbat.activity.MainActivity'],[]],
+'www.cwtv.com':[['com.cw.fullepisodes.android/com.cw.fullepisodes.android.TvActivity'],[]],
+'www.usanetwork.com':[['com.nbcu.tve.usatv.androidtv/com.nbc.nbctvapp.ui.main.view.MainActivity'],[]],
+'www.pbs.org':[['com.pbs.video/com.pbs.video.startup.StartupActivity','com.pbs.video/com.pbs.video.StartupActivity'],[]],
+'www.amcplus.com':[['com.amcplus.amcandroidtv/com.amcplus.tv.MainActivity'],[]],
+'www.starz.com':[['com.bydeluxe.d3.android.program.starz/com.starz.amznfiretv.SplashActivity'],[]],
+'www.mgmplus.com':[['com.epix.epix.now/com.epix.presentationtv.splash.SplashActivity'],[]],
+'www.hallmarkplus.com':[['com.feeln.androidapp/tv.accedo.one.app.bootstrap.BootstrapActivity'],[]],
+'acorn.tv':[['com.acorntv.androidtv/com.globallogic.acorntv.ui.MainActivity'],[]],
+'www.britbox.com':[['com.britbox.tv/axis.androidtv.sdk.app.MainActivity'],[]]};
+const tvWays=host=>{const t=TVAPPS[host];if(!t)return[];const w=t[0].map(c=>`intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=${c};end`);
+ for(const l of t[1])w.push(l.startsWith('https://')?`intent://${l.slice(8)}#Intent;scheme=https;package=${t[0][0].split('/')[0]};end`:l);
+ const best=load('sg-way-'+host);return w.includes(best)?[best,...w.filter(x=>x!==best)]:w};
+/* Try each way until the browser goes to the background (an app opened) or a dialog takes the focus; remember what worked. */
+let tvRun=null;
+const tvBar=(html)=>{const b=$('tvBar');b.innerHTML=html;b.hidden=!html};
+const tvOpen=(host,name,web)=>{clearTimeout(tvRun&&tvRun.timer);const ways=tvWays(host),run=tvRun={host,k:-1,ways};
+ const site=`<a href="${esc(web)}">Open the website</a>`;
+ const next=()=>{if(tvRun!==run)return;if(++run.k>=ways.length){tvRun=null;tvBar(`Could not open ${esc(name)}. The app may not be on this TV. ${site}`);return}
+  tvBar(`Opening ${esc(name)}${run.k?', trying another way':''}…`);
+  const a=document.createElement('a');a.href=ways[run.k];a.dataset.launch='1';document.body.appendChild(a);a.click();a.remove();run.timer=setTimeout(next,2500)};
+ next()};
+const tvDone=()=>{if(!tvRun||tvRun.k<0)return;clearTimeout(tvRun.timer);store('sg-way-'+tvRun.host,tvRun.ways[tvRun.k]);tvRun=null;tvBar('')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tvDone()});addEventListener('blur',tvDone);
 let tvOn=load('sg-tv')==='1';
 const drawTv=()=>{$('tvApps').setAttribute('aria-pressed',tvOn);$('tvApps').textContent=tvOn?'Open TV apps: on':'Open TV apps: off'};
 $('tvApps').addEventListener('click',()=>{tvOn=!tvOn;store('sg-tv',tvOn?'1':'0');drawTv();refresh()});
 drawTv();
 const intent=(to,pkg,web)=>`intent://${to.replace(/^https:\/\//,'')}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(web)};end`;
 const appHref=web=>{let u;try{u=new URL(web)}catch(e){return null}
- if(tvOn){const t=TVAPPS[u.hostname];return t?intent(t[1]||web,t[0],web):null}
  const a=APPS.find(x=>x[0].includes(u.hostname));if(!a||!OS)return null;
  const to=a[2]||web;
  if(OS==='ios')return typeof a[3]==='string'?(/\/gameId\//.test(web)?web:a[3]):a[3]?to:null;
  return intent(to,a[1],web)};
-document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[target="_blank"]');if(!a||a.closest('.src,.rmenu'))return;if(tvOn&&a.matches('.box'))return;
+document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[target="_blank"]');if(!a||a.closest('.src,.rmenu'))return;if(tvOn){if(!a.matches('.box')&&TVAPPS[a.hostname]){ev.preventDefault();const v=Object.keys(S).find(k=>new URL(S[k][2]).hostname===a.hostname&&a.textContent.trim()===S[k][0])||Object.keys(S).find(k=>new URL(S[k][2]).hostname===a.hostname);tvOpen(a.hostname,S[v][0].replace(/ \(free\)| app \(free\)/,''),a.href)}return}
  if(a.closest('.buy')&&a.hostname==='www.amazon.com')return; /* the Prime Video app address would lose the title being bought */
  const h=appHref(a.href);if(h){a.href=h;a.removeAttribute('target')}},true);
 const has=i=>i.svc.concat(i.also).some(v=>mine.has(v));
