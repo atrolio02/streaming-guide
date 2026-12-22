@@ -232,7 +232,9 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('.ics');i
  try{await dlFn.save({filename:e.t.replace(/[^a-z0-9]+/gi,'-').slice(0,60)+'.ics',data:icsFor(e)});b.textContent='Saved, open the file to add it'}catch(x){b.textContent='Not saved'}});
 const LIVEURL={espn:'https://www.espn.com/watch/',paramount:'https://www.paramountplus.com/live-tv/',nflplus:'https://www.nfl.com/plus/',nba:'https://www.nba.com/watch/league-pass-stream'};
 const gameQ=i=>{const m=i.t.split(/ at | vs /);if(m.length===2&&i.lg!=='College football')return m.map(s=>s.trim().split(/\s+/).pop()).join(' ');return(i.t.split(':')[0]||i.t).trim()};
-const liveLink=(v,i)=>LIVEURL[v]||(S[v][3]?S[v][3]+encodeURIComponent(gameQ(i)):S[v][2]);
+/* On phones an ESPN game opens its own page, an address the ESPN app claims */
+const ESPNGAME={'NFL':'nfl/game','College football':'college-football/game','NBA':'nba/game','WNBA':'wnba/game','College basketball':'mens-college-basketball/game',"Women's college basketball":'womens-college-basketball/game','NHL':'nhl/game','MLB':'mlb/game','Premier League':'soccer/match','MLS':'soccer/match','Champions League':'soccer/match'};
+const liveLink=(v,i)=>v==='espn'&&OS&&ESPNGAME[i.lg]&&/^\d+$/.test(i.id)?`https://www.espn.com/${ESPNGAME[i.lg]}/_/gameId/${i.id}`:LIVEURL[v]||(S[v][3]?S[v][3]+encodeURIComponent(gameQ(i)):S[v][2]);
 const liveChip=(v,i)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${liveLink(v,i)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
 const chip=(v,t)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${link(v,t)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
 const row=i=>{
@@ -255,7 +257,7 @@ const thumb=i=>{if(i.kind==='live'&&i.logos&&i.logos.length===2)return`<span cla
  const base=i.lg||i.t;let hsh=0;for(const c of base)hsh=(hsh*31+c.charCodeAt(0))%360;const ini=(i.lg&&i.lg.length<=4?i.lg:base.replace(/^(the|a) /i,'').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('')).toUpperCase();
  return`<span class="th ph" style="background:hsl(${hsh},42%,34%)">${esc(ini)}</span>`};
 const BUY=[['Apple TV','https://tv.apple.com/search?term='],['Prime Video','https://www.amazon.com/s?i=instant-video&k='],['Fandango at Home','https://athome.fandango.com/content/browse/search?searchString='],['YouTube','https://www.youtube.com/results?search_query=']];
-/* Phones: open the installed app, website if it is missing. [web hosts, Android package, address the app claims ('' = keep the link's own), iPhone too?]
+/* Phones: open the installed app, website if it is missing. [web hosts, Android package, address the app claims ('' = keep the link's own), iPhone: 1 yes, 0 no address known, or its own address for links that are not a game]
    Addresses come from each service's apple-app-site-association and assetlinks.json. */
 const APPS=[
 [['www.netflix.com'],'com.netflix.mediaclient','',1],
@@ -266,7 +268,7 @@ const APPS=[
 [['www.hbomax.com'],'com.wbd.stream','https://www.hbomax.com/movies',1],
 [['www.disneyplus.com'],'com.disney.disneyplus','https://www.disneyplus.com/',1],
 [['tv.apple.com'],'com.apple.atve.androidtv.appletv','',1],
-[['www.espn.com'],'com.espn.score_center','',0],
+[['www.espn.com'],'com.espn.score_center','','https://www.espn.com/espn/apps/espn'],
 [['www.foxone.com'],'com.fox.foxone','https://www.foxone.com/',1],
 [['www.youtube.com'],'com.google.android.youtube','',1],
 [['tv.youtube.com'],'com.google.android.apps.youtube.unplugged','https://tv.youtube.com/live',1],
@@ -278,7 +280,7 @@ const OS=isTV?'':/Android/i.test(UA)?'android':/iPhone|iPad|iPod/.test(UA)||(/Ma
 const appHref=web=>{let u;try{u=new URL(web)}catch(e){return null}
  const a=APPS.find(x=>x[0].includes(u.hostname));if(!a||!OS)return null;
  const to=a[2]||web;
- if(OS==='ios')return a[3]?to:null;
+ if(OS==='ios')return typeof a[3]==='string'?(/\/gameId\//.test(web)?web:a[3]):a[3]?to:null;
  return`intent://${to.replace(/^https:\/\//,'')}#Intent;scheme=https;package=${a[1]};S.browser_fallback_url=${encodeURIComponent(web)};end`};
 document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[target="_blank"]');if(!a||a.closest('.src,.rmenu'))return;
  if(a.closest('.buy')&&a.hostname==='www.amazon.com')return; /* the Prime Video app address would lose the title being bought */
