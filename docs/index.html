@@ -119,10 +119,11 @@ footer{color:var(--mute);font-size:13px;padding-bottom:30px}
 </section>
 <section class="sec" id="tv">
 <h2>Put this guide on your TV</h2>
-<p>The page resizes for a TV screen. Use it to see what's on and where, then open that service's app on the TV to watch, since the links here open the service's website.</p>
+<p>The page resizes for a TV screen. Use it to see what's on and where, then open that service's app to watch. On a Google TV, the buttons can open the apps for you (see below).</p>
 <div class="tvg">
 <div><h3>Easiest: send it from your phone</h3><p>iPhone with an Apple TV or AirPlay TV (most Samsung, LG, Vizio, Roku): open the guide, swipe down for Control Center, tap Screen Mirroring and pick your TV. Android with a Chromecast or Google TV: open the guide in Chrome, tap the three dots, then Cast, and pick your TV.</p></div>
 <div><h3>Open it in the TV's own browser</h3><p>Samsung (Internet app), LG (Web Browser app) and Fire TV (Silk Browser) can open the page directly. Type the guide's link once, then save it as a bookmark so it's one click next time. Roku and Apple TV have no web browser, so use the phone option.</p></div>
+<div><h3>Google TV (TCL, Sony, Hisense): open the apps</h3><p>Install the free TV Bro browser from the TV's Play Store, open this guide in it, and turn on the switch below. The service buttons then open the TV's apps. Other TV browsers may not allow it. If a button stops working, turn the switch off.</p><p class="toggles"><button type="button" id="tvApps" aria-pressed="false">Open TV apps: off</button></p></div>
 <div><h3>From a laptop</h3><p>In Chrome, click the three dots, then Cast, and pick a Chromecast or Google TV. On a Mac, use the Screen Mirroring button for an AirPlay TV. Or plug the laptop into the TV with an HDMI cable.</p></div>
 </div>
 <p style="color:var(--mute);font-size:15px;margin-top:12px">The guide's address is atrolio02.github.io/streaming-guide. It opens on any phone, computer or TV browser without signing in, and anyone you send it to can use it.</p>
@@ -234,7 +235,7 @@ const LIVEURL={espn:'https://www.espn.com/watch/',paramount:'https://www.paramou
 const gameQ=i=>{const m=i.t.split(/ at | vs /);if(m.length===2&&i.lg!=='College football')return m.map(s=>s.trim().split(/\s+/).pop()).join(' ');return(i.t.split(':')[0]||i.t).trim()};
 /* On phones an ESPN game opens its own page, an address the ESPN app claims */
 const ESPNGAME={'NFL':'nfl/game','College football':'college-football/game','NBA':'nba/game','WNBA':'wnba/game','College basketball':'mens-college-basketball/game',"Women's college basketball":'womens-college-basketball/game','NHL':'nhl/game','MLB':'mlb/game','Premier League':'soccer/match','MLS':'soccer/match','Champions League':'soccer/match'};
-const liveLink=(v,i)=>v==='espn'&&OS&&ESPNGAME[i.lg]&&/^\d+$/.test(i.id)?`https://www.espn.com/${ESPNGAME[i.lg]}/_/gameId/${i.id}`:LIVEURL[v]||(S[v][3]?S[v][3]+encodeURIComponent(gameQ(i)):S[v][2]);
+const liveLink=(v,i)=>v==='espn'&&(OS||tvOn)&&ESPNGAME[i.lg]&&/^\d+$/.test(i.id)?`https://www.espn.com/${ESPNGAME[i.lg]}/_/gameId/${i.id}`:LIVEURL[v]||(S[v][3]?S[v][3]+encodeURIComponent(gameQ(i)):S[v][2]);
 const liveChip=(v,i)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${liveLink(v,i)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
 const chip=(v,t)=>`<a class="svc${mine.has(v)?' have':''}" style="${color(v)}" href="${link(v,t)}" target="_blank" rel="noopener">${esc(S[v][0])}</a>`;
 const row=i=>{
@@ -277,11 +278,20 @@ const APPS=[
 [['www.crunchyroll.com'],'com.crunchyroll.crunchyroid','',0]];
 const UA=navigator.userAgent,isTV=/\bTV\b|AFT|BRAVIA|SMART-TV/i.test(UA);
 const OS=isTV?'':/Android/i.test(UA)?'android':/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'ios':'';
+/* Google TV / Android TV: off until switched on in the TV section, because only some TV browsers can hand a link to an app and a page cannot tell which.
+   [Android TV package, address its TV app opens] */
+const TVAPPS={'www.netflix.com':['com.netflix.ninja','https://www.netflix.com/title'],'www.amazon.com':['com.amazon.amazonvideo.livingroom','https://app.primevideo.com/'],'www.peacocktv.com':['com.peacocktv.peacockandroid','https://www.peacocktv.com/watch/home'],'www.paramountplus.com':['com.cbs.ott','https://www.paramountplus.com/'],'www.hulu.com':['com.hulu.livingroomplus','https://www.hulu.com/hub/home'],'www.hbomax.com':['com.wbd.stream','https://play.hbomax.com/'],'www.disneyplus.com':['com.disney.disneyplus','https://www.disneyplus.com/'],'tv.apple.com':['com.apple.atve.androidtv.appletv','https://tv.apple.com/'],'www.espn.com':['com.espn.score_center',''],'www.foxone.com':['com.fox.foxone','https://www.foxone.com/'],'www.youtube.com':['com.google.android.youtube.tv',''],'tv.youtube.com':['com.google.android.youtube.tvunplugged','https://tv.youtube.com/'],'tubitv.com':['com.tubitv','https://tubitv.com/'],'pluto.tv':['tv.pluto.android','https://pluto.tv/en/live-tv']};
+let tvOn=load('sg-tv')==='1';
+const drawTv=()=>{$('tvApps').setAttribute('aria-pressed',tvOn);$('tvApps').textContent=tvOn?'Open TV apps: on':'Open TV apps: off'};
+$('tvApps').addEventListener('click',()=>{tvOn=!tvOn;store('sg-tv',tvOn?'1':'0');drawTv();refresh()});
+drawTv();
+const intent=(to,pkg,web)=>`intent://${to.replace(/^https:\/\//,'')}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(web)};end`;
 const appHref=web=>{let u;try{u=new URL(web)}catch(e){return null}
+ if(tvOn){const t=TVAPPS[u.hostname];return t?intent(t[1]||web,t[0],web):null}
  const a=APPS.find(x=>x[0].includes(u.hostname));if(!a||!OS)return null;
  const to=a[2]||web;
  if(OS==='ios')return typeof a[3]==='string'?(/\/gameId\//.test(web)?web:a[3]):a[3]?to:null;
- return`intent://${to.replace(/^https:\/\//,'')}#Intent;scheme=https;package=${a[1]};S.browser_fallback_url=${encodeURIComponent(web)};end`};
+ return intent(to,a[1],web)};
 document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[target="_blank"]');if(!a||a.closest('.src,.rmenu'))return;
  if(a.closest('.buy')&&a.hostname==='www.amazon.com')return; /* the Prime Video app address would lose the title being bought */
  const h=appHref(a.href);if(h){a.href=h;a.removeAttribute('target')}},true);
